@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-10T07-51-12-163Z",
+  "provider": "openrouter",
+  "model": "openrouter/free",
+  "mode": "act",
+  "version": "d2610d0",
+  "taskCount": 10,
+  "results": [
+    {
+      "task": "ts-off-by-one",
+      "language": "typescript",
+      "replies": 5,
+      "toolCalls": 4,
+      "toolErrors": 0,
+      "editCalls": 1,
+      "editErrors": 0,
+      "tokensIn": 10844,
+      "tokensOut": 842,
+      "status": "completed",
+      "retries": 0,
+      "tamperWarnings": 0,
+      "passed": true,
+      "tampered": [],
+      "problems": [],
+      "seconds": 15.6
+    }
+  ]
+}

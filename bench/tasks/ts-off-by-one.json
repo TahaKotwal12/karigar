@@ -1,0 +1,20 @@
+{
+  "id": "ts-off-by-one",
+  "title": "Fix an off-by-one in a range function",
+  "language": "typescript",
+  "prompt": "The function `range(start, end)` in range.ts should return every whole number from start to end, INCLUDING end. It currently leaves the last one out. Fix it. When end is smaller than start it must return an empty list.",
+  "testCommand": "node --experimental-strip-types --test \"*.test.ts\"",
+  "maxMinutes": 5,
+  "files": {
+    "package.json": "{\n  \"type\": \"module\"\n}\n",
+    "range.ts": "export function range(start: number, end: number): number[] {\n  const out: number[] = [];\n  for (let i = start; i < end; i++) out.push(i);\n  return out;\n}\n",
+    "range.test.ts": "import assert from 'node:assert/strict';\nimport { test } from 'node:test';\nimport { range } from './range.ts';\n\ntest('includes the end', () => {\n  assert.deepEqual(range(1, 3), [1, 2, 3]);\n});\n"
+  },
+  "hiddenTests": {
+    "range.hidden.test.ts": "import assert from 'node:assert/strict';\nimport { test } from 'node:test';\nimport { range } from './range.ts';\n\ntest('one number', () => {\n  assert.deepEqual(range(5, 5), [5]);\n});\n\ntest('negative numbers', () => {\n  assert.deepEqual(range(-2, 1), [-2, -1, 0, 1]);\n});\n\ntest('backwards is empty', () => {\n  assert.deepEqual(range(3, 1), []);\n});\n"
+  },
+  "solution": {
+    "range.ts": "export function range(start: number, end: number): number[] {\n  const out: number[] = [];\n  for (let i = start; i <= end; i++) out.push(i);\n  return out;\n}\n"
+  },
+  "testCount": 4
+}

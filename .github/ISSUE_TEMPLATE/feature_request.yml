@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest something Karigar should do
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check docs/ROADMAP.md first. **Never paste an API key**, password or private code: issues are public.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do, and what gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Karigar to do?
+    validations:
+      required: true
+  - type: textarea
+    id: other
+    attributes:
+      label: Other ways you considered

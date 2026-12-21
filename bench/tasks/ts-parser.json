@@ -1,0 +1,20 @@
+{
+  "id": "ts-parser",
+  "title": "Write a settings file parser",
+  "language": "typescript",
+  "prompt": "Write parseSettings(text) in settings.ts. It reads \"key=value\" lines (ending in LF or CRLF) and returns an object from key to value (both strings). Spaces around the key and around the value are removed. Blank lines and lines whose first non-space character is # are ignored. Only the first = separates, so a value may contain = and #. A value wrapped in double quotes loses the quotes and keeps the spaces inside them. A repeated key takes its last value. A line without =, or with an empty key, throws an Error whose message contains \"line N\" (N counts from 1, counting every line).",
+  "testCommand": "node --experimental-strip-types --test \"*.test.ts\"",
+  "maxMinutes": 5,
+  "files": {
+    "package.json": "{\n  \"type\": \"module\"\n}\n",
+    "settings.ts": "export function parseSettings(text: string): Record<string, string> {\n  throw new Error('not written yet');\n}\n",
+    "settings.test.ts": "import assert from 'node:assert/strict';\nimport { test } from 'node:test';\nimport { parseSettings } from './settings.ts';\n\ntest('reads simple lines', () => {\n  assert.deepEqual({ ...parseSettings('a=1\\nb=two') }, { a: '1', b: 'two' });\n});\n"
+  },
+  "hiddenTests": {
+    "settings.hidden.test.ts": "import assert from 'node:assert/strict';\nimport { test } from 'node:test';\nimport { parseSettings } from './settings.ts';\n\nconst parse = (text: string) => ({ ...parseSettings(text) });\n\ntest('ignores blank lines and comments', () => {\n  assert.deepEqual(parse('# top\\r\\n\\r\\n  # more\\r\\na=1\\r\\n'), { a: '1' });\n  assert.deepEqual(parse(''), {});\n});\n\ntest('trims, and splits at the first equals sign', () => {\n  assert.deepEqual(parse('  url = x?a=b#c  '), { url: 'x?a=b#c' });\n});\n\ntest('keeps spaces inside double quotes', () => {\n  assert.deepEqual(parse('greeting = \"  hi  \"\\nnone=\"\"'), {\n    greeting: '  hi  ',\n    none: '',\n  });\n});\n\ntest('takes the last value of a repeated key', () => {\n  assert.deepEqual(parse('a=1\\na=2'), { a: '2' });\n});\n\ntest('says which line is wrong', () => {\n  assert.throws(() => parseSettings('a=1\\n\\nbroken'), /line 3/);\n  assert.throws(() => parseSettings('=5'), /line 1/);\n});\n"
+  },
+  "solution": {
+    "settings.ts": "export function parseSettings(text: string): Record<string, string> {\n  const settings: Record<string, string> = {};\n  text.split(/\\r?\\n/).forEach((raw, index) => {\n    const line = raw.trim();\n    if (!line || line.startsWith('#')) return;\n    const at = line.indexOf('=');\n    const key = line.slice(0, at).trim();\n    if (at < 0 || !key) throw new Error(`Bad setting on line ${index + 1}`);\n    const value = line.slice(at + 1).trim();\n    const quoted = value.length > 1 && value.startsWith('\"') && value.endsWith('\"');\n    settings[key] = quoted ? value.slice(1, -1) : value;\n  });\n  return settings;\n}\n"
+  },
+  "testCount": 6
+}

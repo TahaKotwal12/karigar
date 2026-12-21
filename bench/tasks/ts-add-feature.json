@@ -1,0 +1,20 @@
+{
+  "id": "ts-add-feature",
+  "title": "Add a feature to an existing module",
+  "language": "typescript",
+  "prompt": "Add two methods to the Inventory class in inventory.ts. `remove(name, quantity)` takes that many away; it throws an Error, changing nothing, when there are not that many or when quantity is not a whole number above 0. `names()` returns the names of everything in stock, sorted alphabetically. An item whose count reaches 0 is no longer in stock.",
+  "testCommand": "node --experimental-strip-types --test \"*.test.ts\"",
+  "maxMinutes": 5,
+  "files": {
+    "package.json": "{\n  \"type\": \"module\"\n}\n",
+    "inventory.ts": "export class Inventory {\n  private stock = new Map<string, number>();\n\n  add(name: string, quantity: number): void {\n    this.stock.set(name, this.count(name) + quantity);\n  }\n\n  count(name: string): number {\n    return this.stock.get(name) ?? 0;\n  }\n}\n",
+    "inventory.test.ts": "import assert from 'node:assert/strict';\nimport { test } from 'node:test';\nimport { Inventory } from './inventory.ts';\n\ntest('adds stock', () => {\n  const inventory = new Inventory();\n  inventory.add('apple', 2);\n  inventory.add('apple', 1);\n  assert.equal(inventory.count('apple'), 3);\n});\n"
+  },
+  "hiddenTests": {
+    "inventory.hidden.test.ts": "import assert from 'node:assert/strict';\nimport { test } from 'node:test';\nimport { Inventory } from './inventory.ts';\n\nfunction stocked(): any {\n  const inventory = new Inventory();\n  inventory.add('pear', 2);\n  inventory.add('apple', 3);\n  return inventory;\n}\n\ntest('removes some', () => {\n  const inventory = stocked();\n  inventory.remove('apple', 1);\n  assert.equal(inventory.count('apple'), 2);\n});\n\ntest('lists names in order, without what ran out', () => {\n  const inventory = stocked();\n  assert.deepEqual(inventory.names(), ['apple', 'pear']);\n  inventory.remove('apple', 3);\n  assert.deepEqual(inventory.names(), ['pear']);\n});\n\ntest('refuses to take more than there is', () => {\n  const inventory = stocked();\n  assert.throws(() => inventory.remove('pear', 3), Error);\n  assert.throws(() => inventory.remove('kiwi', 1), Error);\n  assert.equal(inventory.count('pear'), 2);\n});\n\ntest('refuses strange quantities', () => {\n  const inventory = stocked();\n  for (const quantity of [0, -1, 1.5, Number.NaN]) {\n    assert.throws(() => inventory.remove('pear', quantity), Error);\n  }\n  assert.equal(inventory.count('pear'), 2);\n});\n"
+  },
+  "solution": {
+    "inventory.ts": "export class Inventory {\n  private stock = new Map<string, number>();\n\n  add(name: string, quantity: number): void {\n    this.stock.set(name, this.count(name) + quantity);\n  }\n\n  count(name: string): number {\n    return this.stock.get(name) ?? 0;\n  }\n\n  remove(name: string, quantity: number): void {\n    const left = this.count(name) - quantity;\n    if (!Number.isInteger(quantity) || quantity <= 0 || left < 0) {\n      throw new Error(`Cannot remove ${quantity} of ${name}`);\n    }\n    if (left === 0) this.stock.delete(name);\n    else this.stock.set(name, left);\n  }\n\n  names(): string[] {\n    return [...this.stock.keys()].sort();\n  }\n}\n"
+  },
+  "testCount": 5
+}

@@ -1,0 +1,20 @@
+{
+  "id": "py-cli-wordcount",
+  "title": "Build a small word counting command",
+  "language": "python",
+  "prompt": "Finish wordcount.py so that `python wordcount.py FILE` prints the most common words of a UTF-8 text file, one per line as \"word count\". A word is a run of letters (a to z); upper and lower case count as the same word, printed in lower case. Order by count, highest first, and alphabetically when counts are equal. Print 3 words by default; `--top N` (before the file name) prints N. An empty file prints nothing. If the file does not exist, print a message to standard error (not a traceback) and exit with code 1.",
+  "testCommand": "python -m unittest discover -p \"test*.py\"",
+  "maxMinutes": 5,
+  "files": {
+    "wordcount.py": "\"\"\"Prints the most common words in a text file.\"\"\"\n",
+    "sample.txt": "the cat and the dog and the bird\n",
+    "test_wordcount.py": "import subprocess\nimport sys\nimport unittest\n\n\nclass SampleTest(unittest.TestCase):\n    def test_sample(self):\n        run = subprocess.run(\n            [sys.executable, \"wordcount.py\", \"sample.txt\"],\n            capture_output=True,\n            text=True,\n        )\n        self.assertEqual(run.returncode, 0)\n        self.assertEqual(run.stdout.splitlines(), [\"the 3\", \"and 2\", \"bird 1\"])\n"
+  },
+  "hiddenTests": {
+    "test_wordcount_hidden.py": "import os\nimport subprocess\nimport sys\nimport tempfile\nimport unittest\n\n\ndef run(*args):\n    return subprocess.run(\n        [sys.executable, \"wordcount.py\", *args], capture_output=True, text=True\n    )\n\n\nclass WordCountTest(unittest.TestCase):\n    def setUp(self):\n        self.folder = tempfile.TemporaryDirectory()\n        self.addCleanup(self.folder.cleanup)\n\n    def file(self, text):\n        path = os.path.join(self.folder.name, \"in.txt\")\n        with open(path, \"w\", encoding=\"utf-8\") as handle:\n            handle.write(text)\n        return path\n\n    def test_case_and_punctuation(self):\n        result = run(self.file(\"Hi, hi! HI... yo-yo 42\"))\n        self.assertEqual(result.stdout.splitlines(), [\"hi 3\", \"yo 2\"])\n\n    def test_top(self):\n        result = run(\"--top\", \"1\", self.file(\"b a b a c\"))\n        self.assertEqual(result.stdout.splitlines(), [\"a 2\"])\n\n    def test_empty_file(self):\n        result = run(self.file(\"\"))\n        self.assertEqual((result.returncode, result.stdout), (0, \"\"))\n\n    def test_missing_file(self):\n        result = run(os.path.join(self.folder.name, \"nothing.txt\"))\n        self.assertEqual(result.returncode, 1)\n        self.assertNotIn(\"Traceback\", result.stderr)\n        self.assertTrue(result.stderr.strip())\n"
+  },
+  "solution": {
+    "wordcount.py": "\"\"\"Prints the most common words in a text file.\"\"\"\nimport argparse\nimport re\nimport sys\nfrom collections import Counter\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--top\", type=int, default=3)\n    parser.add_argument(\"file\")\n    args = parser.parse_args()\n    try:\n        with open(args.file, encoding=\"utf-8\") as handle:\n            text = handle.read()\n    except OSError as error:\n        print(\"Cannot read the file: \" + str(error), file=sys.stderr)\n        return 1\n    counts = Counter(re.findall(r\"[a-z]+\", text.lower()))\n    ordered = sorted(counts.items(), key=lambda item: (-item[1], item[0]))\n    for word, count in ordered[: args.top]:\n        print(word, count)\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n"
+  },
+  "testCount": 5
+}

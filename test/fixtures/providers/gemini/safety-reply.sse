@@ -1,0 +1,4 @@
+data: {"candidates":[{"index":0,"content":{"role":"model","parts":[{"text":"Hel"}]}}]}
+
+data: {"candidates":[{"index":0,"finishReason":"SAFETY"}]}
+

@@ -1,0 +1,20 @@
+{
+  "id": "ts-fix-failing-test",
+  "title": "Fix a failing test",
+  "language": "typescript",
+  "prompt": "A test in slug.test.ts fails. Fix slugify in slug.ts (do not change the test). slugify turns a title into a web address part: lower case, keeping only the letters a to z and the digits; every run of other characters becomes ONE hyphen; there is no hyphen at the start or end; a title with no letters or digits gives an empty string.",
+  "testCommand": "node --experimental-strip-types --test \"*.test.ts\"",
+  "maxMinutes": 5,
+  "files": {
+    "package.json": "{\n  \"type\": \"module\"\n}\n",
+    "slug.ts": "export function slugify(title: string): string {\n  return title.toLowerCase().replace(/[^a-z0-9]/g, '-');\n}\n",
+    "slug.test.ts": "import assert from 'node:assert/strict';\nimport { test } from 'node:test';\nimport { slugify } from './slug.ts';\n\ntest('joins words with one hyphen', () => {\n  assert.equal(slugify('Hello,  World'), 'hello-world');\n});\n"
+  },
+  "hiddenTests": {
+    "slug.hidden.test.ts": "import assert from 'node:assert/strict';\nimport { test } from 'node:test';\nimport { slugify } from './slug.ts';\n\ntest('keeps digits', () => {\n  assert.equal(slugify('Top 10 tips'), 'top-10-tips');\n});\n\ntest('trims hyphens at both ends', () => {\n  assert.equal(slugify('  (Draft) plan!  '), 'draft-plan');\n});\n\ntest('treats other characters as separators', () => {\n  assert.equal(slugify('a_b/c.d'), 'a-b-c-d');\n});\n\ntest('gives an empty string when nothing is left', () => {\n  assert.equal(slugify(''), '');\n  assert.equal(slugify('?!'), '');\n});\n"
+  },
+  "solution": {
+    "slug.ts": "export function slugify(title: string): string {\n  return title\n    .toLowerCase()\n    .replace(/[^a-z0-9]+/g, '-')\n    .replace(/^-|-$/g, '');\n}\n"
+  },
+  "testCount": 5
+}

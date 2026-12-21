@@ -1,0 +1,8 @@
+data: {"candidates":[{"index":0,"content":{"role":"model","parts":[{"text":"Let me ","thought":true}]}}]}
+
+data: {"candidates":[{"index":0,"content":{"role":"model","parts":[{"text":"look.","thought":true}]}}]}
+
+data: {"candidates":[{"index":0,"content":{"role":"model","parts":[{"functionCall":{"id":"fc_1","name":"read_file","args":{"path":"a.ts"}},"thoughtSignature":"sig-call"}]}}]}
+
+data: {"candidates":[{"index":0,"content":{"role":"model","parts":[{"text":"","thoughtSignature":"sig-end"}]},"finishReason":"STOP"}],"usageMetadata":{"promptTokenCount":100,"cachedContentTokenCount":60,"candidatesTokenCount":4,"thoughtsTokenCount":6}}
+

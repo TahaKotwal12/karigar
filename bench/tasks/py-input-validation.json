@@ -1,0 +1,19 @@
+{
+  "id": "py-input-validation",
+  "title": "Add input validation",
+  "language": "python",
+  "prompt": "create_user(name, age) in users.py accepts anything. Make it raise ValueError unless name is a string with at least one character that is not a space, and age is a whole number (int, not a bool) from 0 to 150. Store the name without leading or trailing spaces. Valid calls keep returning a dict with the keys \"name\" and \"age\".",
+  "testCommand": "python -m unittest discover -p \"test*.py\"",
+  "maxMinutes": 5,
+  "files": {
+    "users.py": "def create_user(name, age):\n    return {\"name\": name, \"age\": age}\n",
+    "test_users.py": "import unittest\n\nimport users\n\n\nclass UsersTest(unittest.TestCase):\n    def test_makes_a_user(self):\n        self.assertEqual(users.create_user(\"Ada\", 36), {\"name\": \"Ada\", \"age\": 36})\n"
+  },
+  "hiddenTests": {
+    "test_users_hidden.py": "import unittest\n\nimport users\n\n\nclass ValidationTest(unittest.TestCase):\n    def refused(self, name, age):\n        with self.assertRaises(ValueError, msg=repr((name, age))):\n            users.create_user(name, age)\n\n    def test_trims_the_name(self):\n        self.assertEqual(users.create_user(\"  Ada \", 36)[\"name\"], \"Ada\")\n\n    def test_age_limits_are_allowed(self):\n        self.assertEqual(users.create_user(\"a\", 0)[\"age\"], 0)\n        self.assertEqual(users.create_user(\"a\", 150)[\"age\"], 150)\n\n    def test_refuses_bad_names(self):\n        for name in [\"\", \"   \", None, 7]:\n            self.refused(name, 30)\n\n    def test_refuses_ages_out_of_range(self):\n        for age in [-1, 151]:\n            self.refused(\"Ada\", age)\n\n    def test_refuses_ages_that_are_not_whole_numbers(self):\n        for age in [\"30\", 30.5, True, None]:\n            self.refused(\"Ada\", age)\n"
+  },
+  "solution": {
+    "users.py": "def create_user(name, age):\n    if not isinstance(name, str) or not name.strip():\n        raise ValueError(\"name must be a non-empty string\")\n    if isinstance(age, bool) or not isinstance(age, int) or not 0 <= age <= 150:\n        raise ValueError(\"age must be a whole number from 0 to 150\")\n    return {\"name\": name.strip(), \"age\": age}\n"
+  },
+  "testCount": 6
+}

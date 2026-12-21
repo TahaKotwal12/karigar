@@ -1,0 +1,10 @@
+out/
+dist/
+coverage/
+.vscode-test/
+package-lock.json
+LICENSE
+*.md
+.claude/
+# Written by the bench, exactly as the program writes them.
+bench/results/

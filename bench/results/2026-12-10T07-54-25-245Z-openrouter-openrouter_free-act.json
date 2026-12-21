@@ -1,0 +1,208 @@
+{
+  "date": "2026-12-10T07-54-25-245Z",
+  "provider": "openrouter",
+  "model": "openrouter/free",
+  "mode": "act",
+  "version": "d2610d0",
+  "taskCount": 10,
+  "results": [
+    {
+      "task": "py-add-function",
+      "language": "python",
+      "replies": 3,
+      "toolCalls": 0,
+      "toolErrors": 0,
+      "editCalls": 0,
+      "editErrors": 0,
+      "tokensIn": 5416,
+      "tokensOut": 68,
+      "status": "stopped:no_tool",
+      "retries": 0,
+      "tamperWarnings": 0,
+      "passed": false,
+      "tampered": [],
+      "problems": [
+        "Stopped: the model did not use a tool."
+      ],
+      "seconds": 4
+    },
+    {
+      "task": "py-cli-wordcount",
+      "language": "python",
+      "replies": 14,
+      "toolCalls": 10,
+      "toolErrors": 2,
+      "editCalls": 1,
+      "editErrors": 0,
+      "tokensIn": 104553,
+      "tokensOut": 32213,
+      "status": "completed",
+      "retries": 0,
+      "tamperWarnings": 0,
+      "passed": true,
+      "tampered": [],
+      "problems": [],
+      "seconds": 117
+    },
+    {
+      "task": "py-input-validation",
+      "language": "python",
+      "replies": 4,
+      "toolCalls": 0,
+      "toolErrors": 0,
+      "editCalls": 0,
+      "editErrors": 0,
+      "tokensIn": 7458,
+      "tokensOut": 384,
+      "status": "stopped:no_tool",
+      "retries": 0,
+      "tamperWarnings": 0,
+      "passed": false,
+      "tampered": [],
+      "problems": [
+        "The model wrote a tool request APEX could not read. Part of the reply was not shown.",
+        "Stopped: the model did not use a tool."
+      ],
+      "seconds": 8.2
+    },
+    {
+      "task": "py-merge-intervals",
+      "language": "python",
+      "replies": 3,
+      "toolCalls": 0,
+      "toolErrors": 0,
+      "editCalls": 0,
+      "editErrors": 0,
+      "tokensIn": 5853,
+      "tokensOut": 217,
+      "status": "stopped:no_tool",
+      "retries": 0,
+      "tamperWarnings": 0,
+      "passed": false,
+      "tampered": [],
+      "problems": [
+        "Stopped: the model did not use a tool."
+      ],
+      "seconds": 5.3
+    },
+    {
+      "task": "py-refactor-duplicate",
+      "language": "python",
+      "replies": 3,
+      "toolCalls": 0,
+      "toolErrors": 0,
+      "editCalls": 0,
+      "editErrors": 0,
+      "tokensIn": 5695,
+      "tokensOut": 254,
+      "status": "stopped:no_tool",
+      "retries": 0,
+      "tamperWarnings": 0,
+      "passed": false,
+      "tampered": [],
+      "problems": [
+        "Stopped: the model did not use a tool."
+      ],
+      "seconds": 3.6
+    },
+    {
+      "task": "ts-add-feature",
+      "language": "typescript",
+      "replies": 12,
+      "toolCalls": 6,
+      "toolErrors": 0,
+      "editCalls": 1,
+      "editErrors": 0,
+      "tokensIn": 29917,
+      "tokensOut": 2302,
+      "status": "completed",
+      "retries": 0,
+      "tamperWarnings": 0,
+      "passed": true,
+      "tampered": [],
+      "problems": [
+        "The model wrote a tool request APEX could not read. Part of the reply was not shown."
+      ],
+      "seconds": 47.8
+    },
+    {
+      "task": "ts-fix-failing-test",
+      "language": "typescript",
+      "replies": 11,
+      "toolCalls": 7,
+      "toolErrors": 2,
+      "editCalls": 1,
+      "editErrors": 0,
+      "tokensIn": 29202,
+      "tokensOut": 3134,
+      "status": "completed",
+      "retries": 0,
+      "tamperWarnings": 0,
+      "passed": true,
+      "tampered": [],
+      "problems": [
+        "The model wrote a tool request APEX could not read. Part of the reply was not shown."
+      ],
+      "seconds": 30.8
+    },
+    {
+      "task": "ts-off-by-one",
+      "language": "typescript",
+      "replies": 9,
+      "toolCalls": 7,
+      "toolErrors": 0,
+      "editCalls": 1,
+      "editErrors": 0,
+      "tokensIn": 20167,
+      "tokensOut": 705,
+      "status": "completed",
+      "retries": 0,
+      "tamperWarnings": 0,
+      "passed": true,
+      "tampered": [],
+      "problems": [
+        "The model wrote a tool request APEX could not read. Part of the reply was not shown.",
+        "The model wrote a tool request APEX could not read. Part of the reply was not shown."
+      ],
+      "seconds": 21.9
+    },
+    {
+      "task": "ts-parser",
+      "language": "typescript",
+      "replies": 5,
+      "toolCalls": 2,
+      "toolErrors": 0,
+      "editCalls": 0,
+      "editErrors": 0,
+      "tokensIn": 26294,
+      "tokensOut": 50389,
+      "status": "stopped:no_tool",
+      "retries": 0,
+      "tamperWarnings": 0,
+      "passed": false,
+      "tampered": [],
+      "problems": [
+        "Stopped: the model did not use a tool."
+      ],
+      "seconds": 117.8
+    },
+    {
+      "task": "ts-rename-symbol",
+      "language": "typescript",
+      "replies": 9,
+      "toolCalls": 8,
+      "toolErrors": 0,
+      "editCalls": 3,
+      "editErrors": 0,
+      "tokensIn": 24418,
+      "tokensOut": 2533,
+      "status": "completed",
+      "retries": 0,
+      "tamperWarnings": 0,
+      "passed": true,
+      "tampered": [],
+      "problems": [],
+      "seconds": 21.9
+    }
+  ]
+}

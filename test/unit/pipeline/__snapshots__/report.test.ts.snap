@@ -1,0 +1,417 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`verdicts (snapshots) > FAILED when the final check failed 1`] = `
+"# Proof report
+
+## Verdict: ❌ FAILED
+
+The final check of the whole project failed. 1 of 1 tasks passed.
+
+## Summary
+
+The work did not pass its checks. The final check of the whole project failed. 1 of 1 tasks passed. 2 file(s) changed. 1 retry was used. Look through the changed files by hand.
+
+## Requirement
+
+\`\`\`text
+add a sum function
+\`\`\`
+
+## Plan and tasks
+
+| # | Task | Result | Attempts | Reviewer |
+|---|------|--------|----------|----------|
+| 1 | Task t1 | passed | 2 | APPROVE |
+
+### Task t1
+
+Done when: t1 works
+
+- Test run before the code: failed (exit 1) — \` npm test \`
+- Test run after: passed (exit 0) — \` npm test \`
+- Retry 2: the test still failed
+
+<details><summary>Test output (end)</summary>
+
+\`\`\`
+1 passed
+\`\`\`
+
+</details>
+
+## Files changed
+
+| File | Added | Removed |
+|------|-------|---------|
+| src/sum.ts | +2 | -0 |
+| src/old.ts | +1 | -1 |
+
+## Test results
+
+- Before (first run): failed (exit 1) — \` npm test \`
+- After (final check of the whole project): failed (exit 1) — \` npm test \`
+
+## Warnings
+
+No warnings.
+
+## Tokens and cost
+
+| Role | Model | Tokens | Cost |
+|------|-------|--------|------|
+| architect | default model | 150 | $0.0010 |
+| tester | default model | 300 | $0.0020 |
+| developer | default model | 1200 | $0.0080 |
+| **Total** | | 1650 | $0.0110 |
+
+## Timeline
+
+1. architect started on "Task t1".
+2. architect finished.
+3. tester started on "Task t1".
+4. tester finished.
+5. Test run: failed.
+6. developer started on "Task t1".
+7. developer finished.
+8. Test run: failed.
+9. Retry 2 of "Task t1".
+10. developer started on "Task t1".
+11. developer finished.
+12. Test run: passed.
+13. reviewer started on "Task t1".
+14. reviewer finished.
+15. Final check of the whole project: failed.
+16. Checkpoint "end of run" saved (cp2).
+17. Waiting for the person: accept\\_result.
+
+## Checkpoints and how to restore
+
+- Before the run started: \` cp0 \`
+- \` cp1 \`
+- \` cp2 \`
+
+To undo everything this run changed, press Restore next to "Before the run started" under "Go back" in the pipeline view. Karigar asks first. Your own edits made since are put back too.
+
+## Full diff
+
+<details><summary>Show the full diff</summary>
+
+\`\`\`diff
+diff --git a/src/sum.ts b/src/sum.ts
+--- a/src/sum.ts
++++ b/src/sum.ts
+@@ -0,0 +1,2 @@
++export const sum = (a: number, b: number) => a + b;
++
+diff --git a/src/old.ts b/src/old.ts
+--- a/src/old.ts
++++ b/src/old.ts
+@@ -1 +1 @@
+-old
++new
+\`\`\`
+
+</details>
+"
+`;
+
+exports[`verdicts (snapshots) > PARTIAL when some tasks were skipped but the rest passed 1`] = `
+"# Proof report
+
+## Verdict: 🟡 PARTIAL
+
+1 of 2 tasks were skipped. The rest passed and the final check passed.
+
+## Summary
+
+Only part of the work was finished. 1 of 2 tasks were skipped. The rest passed and the final check passed. 1 of 2 tasks passed. 2 file(s) changed. 2 retries were used. Check the 1 warning(s) by hand.
+
+## Requirement
+
+\`\`\`text
+add a sum function
+\`\`\`
+
+## Plan and tasks
+
+| # | Task | Result | Attempts | Reviewer |
+|---|------|--------|----------|----------|
+| 1 | Task t1 | passed | 1 | APPROVE |
+| 2 | Task t2 | skipped | 3 | n/a |
+
+### Task t1
+
+Done when: t1 works
+
+- Test run before the code: failed (exit 1) — \` npm test \`
+- Test run after: passed (exit 0) — \` npm test \`
+
+<details><summary>Test output (end)</summary>
+
+\`\`\`
+1 passed
+\`\`\`
+
+</details>
+
+### Task t2
+
+Done when: t2 works
+
+- Test run before the code: not run
+- Test run after: not run
+
+## Files changed
+
+| File | Added | Removed |
+|------|-------|---------|
+| src/sum.ts | +2 | -0 |
+| src/old.ts | +1 | -1 |
+
+## Test results
+
+- Before (first run): failed (exit 1) — \` npm test \`
+- After (final check of the whole project): passed (exit 0) — \` npm test \`
+
+## Warnings
+
+- **skipped**: Task t2 was skipped by you.
+
+## Tokens and cost
+
+| Role | Model | Tokens | Cost |
+|------|-------|--------|------|
+| architect | default model | 150 | $0.0010 |
+| tester | default model | 300 | $0.0020 |
+| developer | default model | 600 | $0.0040 |
+| **Total** | | 1050 | $0.0070 |
+
+## Timeline
+
+1. architect started on "Task t1".
+2. architect finished.
+3. tester started on "Task t1".
+4. tester finished.
+5. Test run: failed.
+6. developer started on "Task t1".
+7. developer finished.
+8. Test run: passed.
+9. reviewer started on "Task t1".
+10. reviewer finished.
+11. Final check of the whole project: passed.
+12. Checkpoint "end of run" saved (cp2).
+13. Waiting for the person: accept\\_result.
+
+## Checkpoints and how to restore
+
+- Before the run started: \` cp0 \`
+- \` cp1 \`
+- \` cp2 \`
+
+To undo everything this run changed, press Restore next to "Before the run started" under "Go back" in the pipeline view. Karigar asks first. Your own edits made since are put back too.
+
+## Full diff
+
+<details><summary>Show the full diff</summary>
+
+\`\`\`diff
+diff --git a/src/sum.ts b/src/sum.ts
+--- a/src/sum.ts
++++ b/src/sum.ts
+@@ -0,0 +1,2 @@
++export const sum = (a: number, b: number) => a + b;
++
+diff --git a/src/old.ts b/src/old.ts
+--- a/src/old.ts
++++ b/src/old.ts
+@@ -1 +1 @@
+-old
++new
+\`\`\`
+
+</details>
+"
+`;
+
+exports[`verdicts (snapshots) > UNVERIFIED when there was no test command 1`] = `
+"# Proof report
+
+## Verdict: 🔴 UNVERIFIED
+
+No automated tests were run, so nothing here is proven to work.
+
+## Summary
+
+Not proven. No automated tests were run, so nothing here is proven to work. 1 of 1 tasks were finished, but nothing checked them. 0 file(s) changed. No retries were needed. Check the 1 warning(s) by hand.
+
+## Requirement
+
+\`\`\`text
+add a sum function
+\`\`\`
+
+## Plan and tasks
+
+| # | Task | Result | Attempts | Reviewer |
+|---|------|--------|----------|----------|
+| 1 | Task t1 | passed | 1 | n/a |
+
+### Task t1
+
+Done when: t1 works
+
+- Test run before the code: not run
+- Test run after: not run
+
+## Files changed
+
+No file changes were recorded.
+
+## Test results
+
+- Before (first run): not run
+- After (final check of the whole project): not run
+
+## Warnings
+
+- **unverified**: No automated tests were run.
+
+## Tokens and cost
+
+| Role | Model | Tokens | Cost |
+|------|-------|--------|------|
+| **Total** | | 0 | $0.0000 |
+
+## Timeline
+
+1. Waiting for the person: accept\\_result.
+
+## Checkpoints and how to restore
+
+- Before the run started: \` cp0 \`
+- \` cp1 \`
+- \` cp2 \`
+
+To undo everything this run changed, press Restore next to "Before the run started" under "Go back" in the pipeline view. Karigar asks first. Your own edits made since are put back too.
+
+## Full diff
+
+<details><summary>Show the full diff</summary>
+
+No diff was available.
+
+</details>
+"
+`;
+
+exports[`verdicts (snapshots) > VERIFIED when every task passed and the final check passed 1`] = `
+"# Proof report
+
+## Verdict: ✅ VERIFIED
+
+Every task passed and the final check of the whole project passed, run by Karigar itself.
+
+## Summary
+
+The work was proven by tests that Karigar ran itself. Every task passed and the final check of the whole project passed, run by Karigar itself. 1 of 1 tasks passed. 2 file(s) changed. No retries were needed. Look through the changed files by hand.
+
+## Requirement
+
+\`\`\`text
+add a sum function
+\`\`\`
+
+## Plan and tasks
+
+| # | Task | Result | Attempts | Reviewer |
+|---|------|--------|----------|----------|
+| 1 | Task t1 | passed | 1 | APPROVE |
+
+### Task t1
+
+Done when: t1 works
+
+- Test run before the code: failed (exit 1) — \` npm test \`
+- Test run after: passed (exit 0) — \` npm test \`
+
+<details><summary>Test output (end)</summary>
+
+\`\`\`
+1 passed
+\`\`\`
+
+</details>
+
+## Files changed
+
+| File | Added | Removed |
+|------|-------|---------|
+| src/sum.ts | +2 | -0 |
+| src/old.ts | +1 | -1 |
+
+## Test results
+
+- Before (first run): failed (exit 1) — \` npm test \`
+- After (final check of the whole project): passed (exit 0) — \` npm test \`
+
+## Warnings
+
+No warnings.
+
+## Tokens and cost
+
+| Role | Model | Tokens | Cost |
+|------|-------|--------|------|
+| architect | demo-model | 150 | $0.0010 |
+| tester | demo-model | 300 | $0.0020 |
+| developer | demo-model | 600 | $0.0040 |
+| **Total** | | 1050 | $0.0070 |
+
+## Timeline
+
+1. The run started.
+2. architect started on "Task t1".
+3. architect finished.
+4. tester started on "Task t1".
+5. tester finished.
+6. Test run: failed.
+7. developer started on "Task t1".
+8. developer finished.
+9. Test run: passed.
+10. reviewer started on "Task t1".
+11. reviewer finished.
+12. Final check of the whole project: passed.
+13. Checkpoint "end of run" saved (cp2).
+14. Waiting for the person: accept\\_result.
+15. The run ended: completed.
+
+## Checkpoints and how to restore
+
+- Before the run started: \` cp0 \`
+- \` cp1 \`
+- \` cp2 \`
+
+To undo everything this run changed, press Restore next to "Before the run started" under "Go back" in the pipeline view. Karigar asks first. Your own edits made since are put back too.
+
+## Full diff
+
+<details><summary>Show the full diff</summary>
+
+\`\`\`diff
+diff --git a/src/sum.ts b/src/sum.ts
+--- a/src/sum.ts
++++ b/src/sum.ts
+@@ -0,0 +1,2 @@
++export const sum = (a: number, b: number) => a + b;
++
+diff --git a/src/old.ts b/src/old.ts
+--- a/src/old.ts
++++ b/src/old.ts
+@@ -1 +1 @@
+-old
++new
+\`\`\`
+
+</details>
+"
+`;

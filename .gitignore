@@ -1,0 +1,13 @@
+node_modules/
+out/
+dist/
+*.vsix
+.vscode-test/
+coverage/
+.env
+.env.*
+.DS_Store
+bench/results/*.local.json
+.karigar/runs/
+# Files made while showing the extension off
+demo/

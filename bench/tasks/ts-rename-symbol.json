@@ -1,0 +1,24 @@
+{
+  "id": "ts-rename-symbol",
+  "title": "Rename a function across files",
+  "language": "typescript",
+  "prompt": "Rename the function `calc` in cart.ts to `totalPrice` and update every file that uses it. Nothing may still be exported or used under the name `calc` (do not keep an alias). Behaviour must not change.",
+  "testCommand": "node --experimental-strip-types --test \"*.test.ts\"",
+  "maxMinutes": 5,
+  "files": {
+    "package.json": "{\n  \"type\": \"module\"\n}\n",
+    "cart.ts": "export interface Item {\n  price: number;\n  quantity: number;\n}\n\nexport function calc(items: Item[]): number {\n  return items.reduce((sum, item) => sum + item.price * item.quantity, 0);\n}\n",
+    "invoice.ts": "import { calc, type Item } from './cart.ts';\n\nexport function invoiceTotal(items: Item[]): string {\n  return `Total: ${calc(items)}`;\n}\n",
+    "shipping.ts": "import { calc, type Item } from './cart.ts';\n\nexport function shippingCost(items: Item[]): number {\n  return calc(items) >= 50 ? 0 : 5;\n}\n",
+    "shop.test.ts": "import assert from 'node:assert/strict';\nimport { test } from 'node:test';\nimport { invoiceTotal } from './invoice.ts';\nimport { shippingCost } from './shipping.ts';\n\ntest('totals an invoice', () => {\n  assert.equal(invoiceTotal([{ price: 2, quantity: 3 }]), 'Total: 6');\n});\n\ntest('ships large orders free', () => {\n  assert.equal(shippingCost([{ price: 25, quantity: 2 }]), 0);\n});\n"
+  },
+  "hiddenTests": {
+    "shop.hidden.test.ts": "import assert from 'node:assert/strict';\nimport { readFileSync } from 'node:fs';\nimport { test } from 'node:test';\nimport * as cart from './cart.ts';\nimport { invoiceTotal } from './invoice.ts';\nimport { shippingCost } from './shipping.ts';\n\ntest('exports totalPrice', () => {\n  const total = (cart as Record<string, any>).totalPrice;\n  assert.equal(total([{ price: 4, quantity: 2 }]), 8);\n});\n\ntest('no longer exports or uses the old name', () => {\n  assert.equal('calc' in cart, false);\n  for (const file of ['cart.ts', 'invoice.ts', 'shipping.ts']) {\n    // Comments may mention the old name; the code may not.\n    const code = readFileSync(file, 'utf8').replace(/\\/\\*[\\s\\S]*?\\*\\/|\\/\\/.*/g, '');\n    assert.doesNotMatch(code, /\\bcalc\\s*\\(|\\bcalc\\s+as\\b|\\bas\\s+calc\\b/, file);\n    assert.doesNotMatch(code, /\\b(const|let|var)\\s+calc\\b/, file);\n  }\n});\n\ntest('the users of it still work', () => {\n  assert.equal(invoiceTotal([]), 'Total: 0');\n  assert.equal(shippingCost([{ price: 1, quantity: 1 }]), 5);\n});\n"
+  },
+  "solution": {
+    "cart.ts": "export interface Item {\n  price: number;\n  quantity: number;\n}\n\nexport function totalPrice(items: Item[]): number {\n  return items.reduce((sum, item) => sum + item.price * item.quantity, 0);\n}\n",
+    "invoice.ts": "import { totalPrice, type Item } from './cart.ts';\n\nexport function invoiceTotal(items: Item[]): string {\n  return `Total: ${totalPrice(items)}`;\n}\n",
+    "shipping.ts": "import { totalPrice, type Item } from './cart.ts';\n\nexport function shippingCost(items: Item[]): number {\n  return totalPrice(items) >= 50 ? 0 : 5;\n}\n"
+  },
+  "testCount": 5
+}

@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-10T07-26-55-527Z",
+  "provider": "ollama",
+  "model": "qwen3-coder:latest",
+  "mode": "act",
+  "version": "d2610d0",
+  "taskCount": 10,
+  "results": [
+    {
+      "task": "ts-off-by-one",
+      "language": "typescript",
+      "replies": 5,
+      "toolCalls": 4,
+      "toolErrors": 0,
+      "editCalls": 0,
+      "editErrors": 0,
+      "tokensIn": 10048,
+      "tokensOut": 188,
+      "status": "timed out",
+      "retries": 0,
+      "tamperWarnings": 0,
+      "passed": false,
+      "tampered": [],
+      "problems": [
+        "The model wrote a tool request APEX could not read. Part of the reply was not shown."
+      ],
+      "seconds": 300.9
+    }
+  ]
+}

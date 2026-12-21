@@ -1,0 +1,19 @@
+{
+  "id": "py-refactor-duplicate",
+  "title": "Refactor duplicated money formatting",
+  "language": "python",
+  "prompt": "invoice_line and refund_line in receipts.py repeat the same money formatting. Move it into one function `format_money(cents)` in receipts.py that returns the text such as \"$12.05\" (cents is a whole number, 0 or more), and make both functions call it. What the two functions return must not change.",
+  "testCommand": "python -m unittest discover -p \"test*.py\"",
+  "maxMinutes": 5,
+  "files": {
+    "receipts.py": "def invoice_line(name, cents):\n    amount = \"$\" + str(cents // 100) + \".\" + str(cents % 100).zfill(2)\n    return name + \": \" + amount\n\n\ndef refund_line(name, cents):\n    amount = \"$\" + str(cents // 100) + \".\" + str(cents % 100).zfill(2)\n    return \"Refund for \" + name + \": -\" + amount\n",
+    "test_receipts.py": "import unittest\n\nimport receipts\n\n\nclass ReceiptsTest(unittest.TestCase):\n    def test_invoice_line(self):\n        self.assertEqual(receipts.invoice_line(\"Tea\", 250), \"Tea: $2.50\")\n\n    def test_refund_line(self):\n        self.assertEqual(receipts.refund_line(\"Tea\", 5), \"Refund for Tea: -$0.05\")\n"
+  },
+  "hiddenTests": {
+    "test_money_hidden.py": "import unittest\nfrom unittest import mock\n\nimport receipts\n\n\nclass MoneyTest(unittest.TestCase):\n    def test_format_money(self):\n        self.assertEqual(receipts.format_money(1205), \"$12.05\")\n\n    def test_small_amounts(self):\n        self.assertEqual(receipts.format_money(0), \"$0.00\")\n        self.assertEqual(receipts.format_money(7), \"$0.07\")\n\n    def test_invoice_uses_it(self):\n        with mock.patch.object(receipts, \"format_money\", return_value=\"MONEY\"):\n            self.assertEqual(receipts.invoice_line(\"Tea\", 1), \"Tea: MONEY\")\n\n    def test_refund_uses_it(self):\n        with mock.patch.object(receipts, \"format_money\", return_value=\"MONEY\"):\n            self.assertEqual(receipts.refund_line(\"Tea\", 1), \"Refund for Tea: -MONEY\")\n"
+  },
+  "solution": {
+    "receipts.py": "def format_money(cents):\n    return \"$\" + str(cents // 100) + \".\" + str(cents % 100).zfill(2)\n\n\ndef invoice_line(name, cents):\n    return name + \": \" + format_money(cents)\n\n\ndef refund_line(name, cents):\n    return \"Refund for \" + name + \": -\" + format_money(cents)\n"
+  },
+  "testCount": 6
+}
