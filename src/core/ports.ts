@@ -3,6 +3,7 @@
  * sockets; src/host plugs VS Code into them and tests plug in fakes.
  * All paths are absolute. Core must confine them to the workspace before calling.
  */
+import type { WriteImpact } from './types';
 
 /** 'missing' is a symlink whose target does not exist. */
 export type EntryType = 'file' | 'directory' | 'missing';
@@ -76,6 +77,8 @@ export type ApprovalRequest = {
       diff: string;
       /** Changes what runs later: never approve this one automatically. */
       sensitive?: boolean;
+      /** Who uses what changes. Asked for only when a card is shown; it must not fail. */
+      impact?: (signal?: AbortSignal) => Promise<WriteImpact | undefined>;
     }
   | { kind: 'delete'; paths: string[]; reason: string }
   | { kind: 'exec'; command: string; cwd: string; reason: string }
@@ -190,7 +193,10 @@ export interface CodeIndexPort {
     mayLoad: (path: string) => Promise<boolean>,
     signal?: AbortSignal,
   ): Promise<CodeSymbol[]>;
-  fileSymbols(path: string, signal?: AbortSignal): Promise<CodeSymbol[]>;
+  /** Nothing at all when the engine did not answer: that is not "no symbols". */
+  fileSymbols(path: string, signal?: AbortSignal): Promise<CodeSymbol[] | undefined>;
+  /** Whether the editor holds changes to this file that are not saved. */
+  unsaved?(path: string): boolean;
   /** Nothing at all when the engine did not answer: that is not "no uses". */
   references(symbol: CodeSymbol, signal?: AbortSignal): Promise<Place[] | undefined>;
   /** Paths relative to the workspace, at most `limit`. */

@@ -23,6 +23,16 @@ export function viewCard(card: ApprovalCard, hide: Redact, mask: Redact): Approv
     command: exact(card.command),
     diff: exact(card.diff),
     reason: card.reason === undefined ? undefined : hide(card.reason),
+    ...(card.impact && {
+      impact: {
+        ...card.impact,
+        items: card.impact.items.map((item) => ({
+          ...item,
+          at: mask(item.at),
+          places: item.places.map((place) => mask(place)),
+        })),
+      },
+    }),
   };
 }
 

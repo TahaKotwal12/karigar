@@ -69,7 +69,7 @@ How the code is put together today. A test (`test/unit/docs/userDocs.test.ts`) f
 - Write: `writeFile.ts`, `editFile.ts` (with `editApply.ts`, `looseMatch.ts`, `editHint.ts`, `textFormat.ts`, `diff.ts`, `commitWrite.ts`). All edits of a call apply, or none.
 - Documents: `createDocument.ts` makes .docx, .xlsx and .pdf files; the approval card shows the words, and the same write guards apply.
 - Command: `executeCommand.ts`, `autoRun.ts` (may it run unasked?), `commandEnv.ts` (no secrets in the child's environment)
-- Big projects: `codeTools.ts` (`project_overview`, `find_symbol`, `file_outline`; chat only), `overview.ts`, `readable.ts` (which reported files the model may see). The editor side is `src/host/codeIndex.ts`.
+- Big projects: `codeTools.ts` (`project_overview`, `find_symbol`, `file_outline`; chat only), `overview.ts`, `readable.ts` (which reported files the model may see). The editor side is `src/host/codeIndex.ts`. `impact.ts` uses the same code engine to add a "Used by other code" list to a file-change approval card; the card asks for it only when it is shown, waits at most five seconds, and a failure there never stops the question.
 - Editor: `getProblems.ts` (`get_problems`: the Problems panel; chat only, ignored and secret files left out)
 - Talk: `askFollowup.ts`, `attemptCompletion.ts`. `schema.ts` turns zod into JSON Schema.
 

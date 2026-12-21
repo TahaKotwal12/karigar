@@ -156,11 +156,13 @@ describe('community files', () => {
       expect(template).toContain(check);
   });
 
-  it('names no real owner in CODEOWNERS until one is filled in', () => {
+  it('names only the project owner in CODEOWNERS', () => {
     const rules = read('.github/CODEOWNERS')
       .split('\n')
       .filter((line) => line && !line.startsWith('#'));
-    expect(rules).toEqual([]);
+    for (const rule of rules)
+      expect(rule.trim().split(/\s+/).slice(1)).toEqual(['@TahaKotwal12']);
+    expect(rules.length).toBeGreaterThan(0);
   });
 
   it('asks Dependabot to watch npm and the actions, leaving the VS Code types alone', () => {

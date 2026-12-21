@@ -1,6 +1,12 @@
 import type { z, ZodType } from 'zod';
 import type { ImageBlock } from '../images';
-import type { ApprovalPort, FileSystemPort, PdfPort, TerminalPort } from '../ports';
+import type {
+  ApprovalPort,
+  CodeIndexPort,
+  FileSystemPort,
+  PdfPort,
+  TerminalPort,
+} from '../ports';
 import type { ToolSpec } from '../types';
 
 export interface ToolContext {
@@ -30,6 +36,8 @@ export interface ToolContext {
       signal?: AbortSignal,
     ): Promise<{ id?: string; warning?: string }>;
   };
+  /** The editor's code engine, when there is one: who uses what a change touches. */
+  code?: CodeIndexPort;
   /** Set by the registry; call it right before changing anything. */
   beforeChange?: () => Promise<void>;
   /** Called when a command ran without asking, so the user can see the count. */

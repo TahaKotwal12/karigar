@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { ContextManager } from '../../../src/core/agent/context';
 import { AgentSession } from '../../../src/core/agent/loop';
 import { AbortedError } from '../../../src/core/errors';
@@ -432,5 +432,72 @@ describe('ChatApproval with the agent', () => {
     approval.dispose();
 
     expect(await result).toBeDefined();
+  });
+});
+
+describe('ChatApproval impact', () => {
+  const impact = { items: [] as never[], note: 'seen' };
+  const tick = () => new Promise((resolve) => setTimeout(resolve, 5));
+
+  it('puts what the change touches on the card', async () => {
+    const { approval, cards } = setup();
+    void approval.request(
+      write({ impact: async () => impact } as Partial<ApprovalRequest>),
+    );
+    await tick();
+    expect(cards()[0]?.impact).toEqual(impact);
+  });
+
+  it('does not look when the change is approved without a card', async () => {
+    const { approval, cards } = setup({ writes: true });
+    let looked = false;
+    const request = write({
+      impact: async () => ((looked = true), impact),
+    } as Partial<ApprovalRequest>);
+    expect(await approval.request(request)).toEqual({ approved: true });
+    expect(looked).toBe(false);
+    expect(cards()).toEqual([]);
+  });
+
+  it('still asks when the look fails', async () => {
+    const { approval, cards } = setup();
+    void approval.request(
+      write({
+        impact: async () => {
+          throw new Error('boom');
+        },
+      } as Partial<ApprovalRequest>),
+    );
+    await tick();
+    expect(cards()).toHaveLength(1);
+    expect(cards()[0]?.impact).toBeUndefined();
+  });
+});
+
+describe('ChatApproval impact that never comes', () => {
+  const hang = { impact: () => new Promise(() => {}) } as Partial<ApprovalRequest>;
+
+  it('shows the card without it after a few seconds', async () => {
+    vi.useFakeTimers();
+    try {
+      const { approval, cards } = setup();
+      void approval.request(write(hang));
+      await vi.advanceTimersByTimeAsync(5000);
+      expect(cards()).toEqual([]);
+      await vi.advanceTimersByTimeAsync(1500);
+      expect(cards()).toHaveLength(1);
+      expect(cards()[0]?.impact).toBeUndefined();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('lets Stop end the wait at once', async () => {
+    const { approval, cards } = setup();
+    const stop = new AbortController();
+    const pending = approval.request(write(hang), stop.signal);
+    stop.abort();
+    await expect(pending).rejects.toBeInstanceOf(AbortedError);
+    expect(cards()).toEqual([]);
   });
 });

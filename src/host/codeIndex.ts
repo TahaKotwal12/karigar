@@ -142,7 +142,15 @@ export const editorCodeIndex: CodeIndexPort = {
       [uri],
       signal,
     );
-    return flatten(uri, found ?? []);
+    return found && flatten(uri, found);
+  },
+
+  unsaved(path) {
+    // The editor spells a Windows drive letter in lower case.
+    const file = vscode.Uri.file(path).fsPath;
+    return vscode.workspace.textDocuments.some(
+      (document) => document.uri.fsPath === file && document.isDirty,
+    );
   },
 
   async references(symbol, signal) {

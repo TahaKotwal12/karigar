@@ -72,6 +72,29 @@ function lineCounts(diff: string): { added: number; removed: number } {
   return { added, removed };
 }
 
+/** The card waits this long for the list of who uses what changes, then shows without it. */
+const IMPACT_MS = 6000;
+
+/** Who uses what changes. A failure, a silence or Stop must never stop the question. */
+async function impactOf(request: ApprovalRequest, signal?: AbortSignal) {
+  if (request.kind !== 'write' || !request.impact) return undefined;
+  const stop = new AbortController();
+  const forward = () => stop.abort();
+  signal?.addEventListener('abort', forward, { once: true });
+  const timer = setTimeout(forward, IMPACT_MS);
+  const gaveUp = new Promise<undefined>((resolve) =>
+    stop.signal.addEventListener('abort', () => resolve(undefined), { once: true }),
+  );
+  try {
+    return await Promise.race([request.impact(stop.signal), gaveUp]);
+  } catch {
+    return undefined;
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', forward);
+  }
+}
+
 function riskOf(request: ApprovalRequest): ApprovalCard['risk'] {
   // A plug-in tool can do anything its server can: never "always allow".
   if (request.kind === 'tool') return 'exec-other';
@@ -122,6 +145,13 @@ export class ChatApproval implements ApprovalPort {
       this.counts.auto++;
       return { approved: true };
     }
+    // Wait only when there is something to look up: no card may be delayed otherwise.
+    let impact: ApprovalCard['impact'];
+    if (request.kind === 'write' && request.impact) {
+      impact = await impactOf(request, signal);
+      if (signal?.aborted) throw new AbortedError();
+      if (this.closed) return CLOSED;
+    }
     const id = newId();
     const risk = riskOf(request);
     return new Promise<ApprovalDecision>((resolve, reject) => {
@@ -150,7 +180,7 @@ export class ChatApproval implements ApprovalPort {
       });
       this.options.emit({
         type: 'approval_requested',
-        approval: this.card(id, request, risk),
+        approval: { ...this.card(id, request, risk), ...(impact && { impact }) },
       });
     });
   }

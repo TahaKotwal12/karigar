@@ -740,6 +740,7 @@ export class ChatController {
         sensitive: card.sensitive,
         always: card.always,
         editable: card.editable,
+        impact: card.impact,
         status: 'pending',
       },
     });

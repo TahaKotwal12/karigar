@@ -44,7 +44,7 @@ Google Gemini, OpenRouter, Ollama (on your computer), LM Studio (on your compute
 
 ## 4. Safety and undo
 
-- Every file change shows a **diff** and **asks first**.
+- Every file change shows a **diff** and **asks first**. The card also lists **who else uses** the function or class being changed (from VS Code's code engine), so you can see what a change may break.
 - Every command asks first. Dangerous ones (such as `git push`) are refused.
 - Reading `.env` and secret files asks. Files outside your folder are refused.
 - `.gitignore` and `.karigarignore` are respected.

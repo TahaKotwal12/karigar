@@ -59,6 +59,26 @@ export const itemSchema = z.discriminatedUnion('kind', [
     sensitive: z.boolean(),
     always: z.string().optional(),
     editable: z.string().optional(),
+    /** Who uses what the change touches. */
+    impact: z
+      .strictObject({
+        items: z
+          .array(
+            z.strictObject({
+              name: z.string(),
+              kind: z.string(),
+              at: z.string(),
+              answered: z.boolean(),
+              total: z.number(),
+              files: z.number(),
+              partial: z.literal(true).optional(),
+              places: z.array(z.string()),
+            }),
+          )
+          .max(10),
+        note: z.string().optional(),
+      })
+      .optional(),
     status: z.enum(['pending', 'approved', 'rejected', 'cancelled']),
     note: z.string().optional(),
   }),

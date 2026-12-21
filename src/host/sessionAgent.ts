@@ -143,6 +143,7 @@ export function createSessionAgents(deps: SessionDeps) {
           timeoutSec: config.safety.commandTimeoutSec,
         },
         checkpoints: chatPoints(root),
+        ...(deps.code && { code: deps.code }),
       },
       maxIterations: config.budget.maxIterations,
       budget: config.budget,

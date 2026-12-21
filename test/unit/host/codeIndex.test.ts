@@ -17,11 +17,14 @@ let loaded: string[] = [];
 let broken: string[] = [];
 let answers: unknown[][] = [];
 let asked = 0;
+let hang = false;
+let dirty = false;
 let searched: { base: unknown; pattern: string }[] = [];
 
 vi.mock('vscode', () => ({
   SymbolKind: { 11: 'Function' },
-  Uri: { file: uri },
+  // Like VS Code: a Windows drive letter comes back in lower case.
+  Uri: { file: (path: string) => uri(path.replace(/^[A-Z]:/, (d) => d.toLowerCase())) },
   RelativePattern: class {
     constructor(
       readonly base: unknown,
@@ -34,12 +37,13 @@ vi.mock('vscode', () => ({
     dispose = () => {};
   },
   commands: {
-    executeCommand: async () => answers[Math.min(asked++, answers.length - 1)],
+    executeCommand: async () =>
+      hang ? new Promise(() => {}) : answers[Math.min(asked++, answers.length - 1)],
   },
   workspace: {
     workspaceFolders: [root],
     get textDocuments() {
-      return loaded.map((path) => ({ uri: uri(path) }));
+      return loaded.map((path) => ({ uri: uri(path), isDirty: dirty }));
     },
     findFiles: async (include: { base: unknown; pattern: string }) => {
       searched.push(include);
@@ -71,6 +75,8 @@ beforeEach(async () => {
   broken = [];
   answers = [[]];
   asked = 0;
+  hang = false;
+  dirty = false;
   searched = [];
 });
 afterEach(() => vi.useRealTimers());
@@ -161,6 +167,27 @@ describe('host/codeIndex waking the engine', () => {
 });
 
 describe('host/codeIndex fileSymbols', () => {
+  it('gives no answer, not an empty list, when the engine stays silent', async () => {
+    hang = true;
+    const work = editorCodeIndex.fileSymbols('/ws/a.ts');
+    await vi.advanceTimersByTimeAsync(16_000);
+    expect(await work).toBeUndefined();
+  });
+
+  it('says whether a file has changes that are not saved', async () => {
+    loaded = ['/ws/a.ts'];
+    expect(editorCodeIndex.unsaved?.('/ws/a.ts')).toBe(false);
+    dirty = true;
+    expect(editorCodeIndex.unsaved?.('/ws/a.ts')).toBe(true);
+    expect(editorCodeIndex.unsaved?.('/ws/other.ts')).toBe(false);
+  });
+
+  it('finds an unsaved file although the drive letter is written differently', () => {
+    loaded = ['c:\\ws\\a.ts'];
+    dirty = true;
+    expect(editorCodeIndex.unsaved?.('C:\\ws\\a.ts')).toBe(true);
+  });
+
   it('marks unnamed callbacks and notes where each thing ends', async () => {
     const node = (name: string, end: number, children: unknown[] = []) => ({
       name,
@@ -170,7 +197,7 @@ describe('host/codeIndex fileSymbols', () => {
       children,
     });
     answers = [[node('same', 4, [node('a.every() callback', 2, [node('inner', 1)])])]];
-    const symbolsFound = await editorCodeIndex.fileSymbols('/ws/a.ts');
+    const symbolsFound = (await editorCodeIndex.fileSymbols('/ws/a.ts')) ?? [];
     expect(symbolsFound.map((s) => [s.name, s.kind, s.endLine])).toEqual([
       ['same', 'function', 5],
       ['a.every', 'callback', 3],

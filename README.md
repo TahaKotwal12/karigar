@@ -193,7 +193,7 @@ Karigar has no server and no telemetry. Your code is sent only to the provider y
 |---|---|
 | Read ordinary files in your folder | Goes ahead |
 | Read `.env` files | Asks |
-| Write or edit a file | Asks, with a diff |
+| Write or edit a file | Asks, with a diff and a list of who else uses the function being changed |
 | Run a command | Asks. Dangerous ones (such as `git push` or running a downloaded script) are refused |
 | Anything outside your project folder | Refused for Karigar's file tools |
 
@@ -264,6 +264,10 @@ The honest full list: [docs/LIMITATIONS.md](docs/LIMITATIONS.md). Plans: [docs/R
 **Does it work offline?** Yes, with a local model.
 
 **Can I use it with a keyboard or screen reader?** See [accessibility](docs/ACCESSIBILITY.md).
+
+## Made by
+
+Karigar is made by **Taha Kotwal** ([TahaKotwal12](https://github.com/TahaKotwal12)).
 
 ## Contributing
 

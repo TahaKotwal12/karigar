@@ -115,7 +115,7 @@ const NAMED = new Set([
  * Leaves out the small locals of functions, which bury the names that matter, and
  * unnamed callbacks. A local over several lines stays: it is often a function.
  */
-function withoutLocals(found: CodeSymbol[]) {
+export function withoutLocals(found: CodeSymbol[]) {
   const bodies: number[] = []; // depths of the functions around this one
   return found.filter((s) => {
     while (bodies.length && bodies.at(-1)! >= s.depth) bodies.pop();
@@ -134,7 +134,7 @@ async function outline(index: CodeIndexPort, context: ToolContext, path: string)
   if (target.info.type !== 'file') {
     return fail(`"${path}" is a folder. Use project_overview or list_files.`);
   }
-  const found = await index.fileSymbols(target.absolute, context.signal);
+  const found = (await index.fileSymbols(target.absolute, context.signal)) ?? [];
   let lines = withoutLocals(found).map(
     (s) => `${s.line}: ${'  '.repeat(Math.min(s.depth, 6))}${s.kind} ${s.name}`,
   );

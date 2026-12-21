@@ -1180,3 +1180,11 @@ button.tool:disabled {
   top: 4px;
   right: 4px;
 }
+
+.approval .impact {
+  margin: 6px 0;
+}
+.approval .impact ul {
+  margin: 2px 0 6px;
+  padding-left: 18px;
+}

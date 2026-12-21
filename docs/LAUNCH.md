@@ -1,6 +1,6 @@
 # Launch checklist for v0.1.0
 
-Written 2026-12-10. Publishing is done by you; Claude does not push or publish.
+Written 2026-12-10, updated 2026-12-21. Publishing is done by you; Claude does not push or publish.
 
 ## Go or no-go
 
@@ -12,7 +12,7 @@ Written 2026-12-10. Publishing is done by you; Claude does not push or publish.
 | 2 | Try OpenRouter, Gemini and Ollama by hand ([FREE_TESTING_GUIDE.md](FREE_TESTING_GUIDE.md)) and fill [PROVIDER_STATUS.md](PROVIDER_STATUS.md) | You, with help | [ ] |
 | 3 | One Pipeline run with a real model on a small project; save its report in `docs/examples/` | You, with help | [ ] |
 | 3b | Click through one Pipeline run yourself: approve a change and a test run, then use Restore and Undo. Screen bugs here were found late (2026-12-10) | You | [ ] |
-| 4 | Fill the contact in [SECURITY.md](../SECURITY.md) and [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) | You | [ ] |
+| 4 | Contact in [SECURITY.md](../SECURITY.md) and [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md): filled (GitHub profile). Also turn on "Private vulnerability reporting" in the repo settings | You | [x] |
 | 5 | Create the public GitHub repository, apply [GITHUB_SETUP.md](GITHUB_SETUP.md), push | You | [ ] |
 | 6 | Push the tag `v0.1.0-rc1` (a trial, never sent to a store) and see both workflows pass. They have never run | You | [ ] |
 | 7 | Create the publisher `TahaKotwal`, and decide how to publish to the Marketplace (its tokens are being retired: [RELEASE_GUIDE.md](RELEASE_GUIDE.md)) | You | [ ] |
@@ -56,9 +56,10 @@ Do not send these until the go list is done. Do not claim it is better than othe
 
 ## v0.2 plan
 
-1. **MCP** (a standard way to plug in outside tools), with an approval for every tool.
-2. **Amazon Bedrock and Google Vertex**, which need signed requests or sign-in.
-3. **Images** in chat, for screenshots of bugs.
-4. A **browser tool**, so a web page can be checked.
+MCP (outside tools, each with an approval), the Plug-ins button and images in chat are already built (see [FEATURES.md](FEATURES.md)). Still planned:
+
+1. **Amazon Bedrock and Google Vertex**, which need signed requests or sign-in.
+2. A **browser tool**, so a web page can be checked.
+3. A **secret and personal-data shield**, a company **policy file** and a tamper-evident **audit log** (see [ROADMAP.md](ROADMAP.md)).
 
 Before any of these: fix what real users report from v0.1.0.

@@ -480,6 +480,60 @@ export function documentTests(folder: Folder): void {
     }
   });
 
+  test('shows who uses a function when a change to it asks for approval', async () => {
+    const { chat } = await folder.api();
+    const model = await connect();
+    const root = vscode.workspace.workspaceFolders![0]!.uri;
+    const lib = vscode.Uri.joinPath(root, 'src', 'lib.ts');
+    const user = vscode.Uri.joinPath(root, 'src', 'user.ts');
+    const text = (code: string) => Buffer.from(code);
+    await vscode.workspace.fs.writeFile(
+      lib,
+      text('export function settleLedger(n: number) {\n  return n + 1;\n}\n'),
+    );
+    await vscode.workspace.fs.writeFile(
+      user,
+      text(
+        "import { settleLedger } from './lib';\nexport const total = settleLedger(1) + settleLedger(2);\n",
+      ),
+    );
+    try {
+      // A language engine reads a project once files of it are open.
+      await vscode.window.showTextDocument(user);
+      await vscode.window.showTextDocument(lib);
+      await vscode.commands.executeCommand('karigar.newTask');
+      assert.ok(chat.setMode('act'));
+      model.script([
+        write(
+          'src/lib.ts',
+          'export function settleLedger(n: number) {\n  return n + 2;\n}\n',
+        ),
+        say('I looked at the change.'),
+      ]);
+
+      chat.receive({ type: 'send', text: 'Change settleLedger' });
+      const card = await waitFor('the write to ask', () =>
+        chat.items.find(
+          (i): i is Extract<Item, { kind: 'approval' }> =>
+            i.kind === 'approval' && i.status === 'pending',
+        ),
+      );
+      const [thing] = card.impact?.items ?? [];
+      assert.equal(thing?.name, 'settleLedger', 'no list of uses on the card');
+      assert.ok((thing?.total ?? 0) >= 2, 'the uses were not found');
+      assert.ok(
+        thing?.places.some((place) => place.startsWith('src/user.ts:')),
+        'the user file is not listed',
+      );
+      chat.receive({ type: 'decide', id: card.id, approved: false });
+      await chat.idle();
+    } finally {
+      await vscode.commands.executeCommand('workbench.action.closeAllEditors');
+      await vscode.workspace.fs.delete(lib);
+      await vscode.workspace.fs.delete(user);
+    }
+  });
+
   test('outlines a file and shows the shape of the project', async () => {
     const { chat } = await folder.api();
     const model = await connect();

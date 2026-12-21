@@ -68,6 +68,7 @@ What Karigar does **not** protect against, as found by the security checklist ru
 - The project overview stops counting at 50,000 files; look inside one folder for detail. Build output in `out` or `target` counts toward that number unless your ignore files list it.
 - Only the first workspace folder is used.
 - Above 20,000 files or 500 MB (or without git), Undo in Act mode covers only the files Karigar edited itself, from copies kept in memory (up to 300 MB, then the oldest are dropped and that reply has no Undo; all are lost when the window reloads). Changes made by commands or plug-ins are not reverted, and after a reply that only ran commands or plug-ins, no Undo is offered. Pipeline has no restore point there.
+- The "Used by other code" list on a file-change card is only as good as the installed language extension. It covers named functions, classes and methods in files that already exist, in Act mode only (not Pipeline), and waits up to five seconds. If VS Code does not answer, the card says so; it never says "no uses" then. In languages where a function ends at its last indented line (Python), a statement added at the very end of a function is not noticed. If the file has unsaved changes in the editor, or VS Code was too slow a moment ago, the card says it cannot tell, even for a change that touches no named thing. With more than 200 uses only the first 200 are checked, so the count is a minimum.
 - Pipeline mode does not have these tools yet.
 - Not measured on a very large real project.
 

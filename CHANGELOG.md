@@ -17,6 +17,7 @@ The first version. **It has not been tried by hand with a real AI service yet**:
 - Reads Word, Excel, PowerPoint and PDF files in your project, and makes Word, Excel and PDF files after you approve.
 - In Ask mode, a request that needs changes offers to switch to Act.
 - Big projects: Undo still works for the files Karigar edits.
+- A file-change approval lists who else uses the function or class being changed.
 - Big projects: project overview, find a function or class by name with its uses, and file outlines. Finding by name works without opening a code file first.
 - Right-click highlighted code to ask about it or fix it, and Karigar can read the Problems panel.
 - Plug-in tools (MCP servers) in Act mode: ready-made entries (Figma, Context7, GitHub, Playwright, Semgrep, Checkmarx One) and your own; every call asks first. A Plug-ins button in the panel and a section on the settings page.

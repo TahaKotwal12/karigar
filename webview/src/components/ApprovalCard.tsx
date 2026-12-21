@@ -23,6 +23,48 @@ const DONE = {
   cancelled: '– Cancelled (the run was stopped)',
 } as const;
 
+type Thing = NonNullable<Card['impact']>['items'][number];
+
+function howMany(thing: Thing): string {
+  if (!thing.answered) return 'VS Code did not answer';
+  // An empty list from an engine that is still reading proves nothing.
+  if (thing.total === 0)
+    return 'VS Code found no other uses (it may not have read the whole project)';
+  const least = thing.partial ? 'at least ' : '';
+  const uses = thing.total === 1 ? 'use' : 'uses';
+  const files = thing.files === 1 ? 'file' : 'files';
+  return `${least}${thing.total} ${uses} in ${least}${thing.files} ${files}`;
+}
+
+/** Who else uses the thing being changed: the part a diff cannot show. */
+function Impact({ impact }: { impact: NonNullable<Card['impact']> }) {
+  return (
+    <section className="impact" aria-label="Used by other code">
+      <strong>Used by other code</strong>
+      {impact.items.map((thing) => (
+        <div key={`${thing.at}${thing.name}`}>
+          <div>
+            {thing.name} ({thing.kind}): {howMany(thing)}
+          </div>
+          {thing.places.length > 0 && (
+            <ul aria-label={`Places that use ${thing.name}`}>
+              {thing.places.map((place, at) => (
+                <li key={at}>
+                  <code>{place}</code>
+                </li>
+              ))}
+              {thing.total > thing.places.length && (
+                <li>… and {thing.total - thing.places.length} more</li>
+              )}
+            </ul>
+          )}
+        </div>
+      ))}
+      {impact.note && <div className="why">{impact.note}</div>}
+    </section>
+  );
+}
+
 function Details({ item }: { item: Card }) {
   return (
     <>
@@ -34,6 +76,7 @@ function Details({ item }: { item: Card }) {
       )}
       {item.cwd && item.cwd !== '.' && <div>In folder: {item.cwd}</div>}
       {item.reason && <div className="why">Why you are asked: {item.reason}</div>}
+      {item.impact && <Impact impact={item.impact} />}
       {item.diff !== undefined && (
         <details>
           <summary>

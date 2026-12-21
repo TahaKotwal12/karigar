@@ -40,3 +40,33 @@ export function diffFiles(path: string, before: string | null, after: string): F
     removed: lines.filter((line) => line.startsWith('-')).length,
   };
 }
+
+/** Which lines of the old text a change touched. */
+export interface Edits {
+  /** Old line numbers of lines that were changed or removed. */
+  changed: number[];
+  /** For each pure insertion, the old line number just above it. */
+  inserted: number[];
+}
+
+/** Undefined when the texts are too different to compare. */
+export function changedLines(before: string, after: string): Edits | undefined {
+  const patch = structuredPatch('a', 'b', before, after, undefined, undefined, LIMITS);
+  if (!patch) return undefined;
+  const changed = new Set<number>();
+  const inserted = new Set<number>();
+  for (const hunk of patch.hunks) {
+    let old = hunk.oldStart;
+    let before = '';
+    for (const line of hunk.lines) {
+      if (line.startsWith('-')) changed.add(old++);
+      // A line that replaces another is already counted as changed.
+      else if (line.startsWith('+')) {
+        if (!before.startsWith('-')) inserted.add(old - 1);
+      } else if (!line.startsWith('\\')) old++;
+      before = line;
+    }
+  }
+  const sorted = (found: Set<number>) => [...found].sort((a, b) => a - b);
+  return { changed: sorted(changed), inserted: sorted(inserted) };
+}

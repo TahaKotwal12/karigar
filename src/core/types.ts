@@ -84,6 +84,27 @@ export interface MeterSnapshot {
   spentUsd: number;
 }
 
+/** What other code is touched by a change: shown on the approval card. */
+export interface WriteImpact {
+  items: {
+    name: string;
+    kind: string;
+    /** Where it is defined, such as "src/a.ts:5". */
+    at: string;
+    /** False when the code engine gave no answer: then there is no count. */
+    answered: boolean;
+    /** Uses outside its own lines. */
+    total: number;
+    files: number;
+    /** Only the first few hundred places were checked, so the counts are minimums. */
+    partial?: true;
+    /** A few of them, such as "src/b.ts:3". */
+    places: string[];
+  }[];
+  /** Why the list may be incomplete. */
+  note?: string;
+}
+
 /** What an approval card shows. Everything in it survives JSON. */
 export interface ApprovalCard {
   id: string;
@@ -107,6 +128,8 @@ export interface ApprovalCard {
   always?: string;
   /** The proposed new text, when the user may change it before approving. */
   editable?: string;
+  /** Who uses what the change touches. */
+  impact?: WriteImpact;
 }
 
 export type ApprovalOutcome = 'approved' | 'rejected' | 'cancelled';

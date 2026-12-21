@@ -10,6 +10,7 @@ import { loadIgnore } from '../safety/ignore';
 import { guardWrite, isSensitiveWrite } from '../safety/writeGuard';
 import { isBinary } from './access';
 import { diffFiles } from './diff';
+import { writeImpact } from './impact';
 import { fail, ok, type ToolContext, type ToolOutcome } from './types';
 
 const MAX_FILE = 10 * 1024 * 1024;
@@ -108,7 +109,7 @@ function askUser(
   target: Writable,
   after: string,
 ): Promise<ApprovalDecision> {
-  const { relative, requested, before } = target;
+  const { relative, requested, before, absolute } = target;
   return context.approval.request(
     {
       kind: 'write',
@@ -118,6 +119,11 @@ function askUser(
       diff: diffFiles(relative, before, after).diff,
       sensitive: [requested, relative].some(isSensitiveWrite),
       toolUseId: context.toolUseId,
+      ...(context.code &&
+        before !== null && {
+          impact: (signal?: AbortSignal) =>
+            writeImpact(context, { absolute, relative, before }, after, signal),
+        }),
     },
     context.signal,
   );

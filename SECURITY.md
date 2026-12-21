@@ -6,7 +6,7 @@ Karigar is a coding agent that can edit files and run commands, so we take secur
 Do **not** open a public issue for a security problem.
 
 1. Use GitHub's **"Report a vulnerability"** button on the Security tab of this repository (private vulnerability reporting).
-2. If that is not available, write to the maintainer at: `<SECURITY CONTACT: the owner fills this in before the first release>`.
+2. If that is not available, message the maintainer, Taha Kotwal, on GitHub: https://github.com/TahaKotwal12 (ask for a private way to send the details; do not post them in public).
 
 Please include: what you found, the steps to repeat it, the Karigar version, your VS Code version and your operating system. Do not include real API keys or private code; use a small example.
 

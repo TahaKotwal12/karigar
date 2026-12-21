@@ -844,5 +844,13 @@
   "The files I edited are back to how they were before my last changes. Anything changed by commands or plug-ins was not reverted.",
   "VS Code's code engine knows no \"…\" (a language extension may be missing, or it is still reading the project). This is a text search instead: …",
   "(Names only. Read those lines before saying what any of them does.)",
-  "The classes and functions of one file with their line numbers, without its contents, so it does not tell what they do. Use it before reading a large file, then read only the lines you need."
+  "The classes and functions of one file with their line numbers, without its contents, so it does not tell what they do. Use it before reading a large file, then read only the lines you need.",
+  "VS Code did not answer in time (it may still be reading the project), so the uses may be incomplete. Use search_files to check.",
+  "Used by other code",
+  "Not checked: VS Code was too slow to answer a moment ago.",
+  "This file has changes that are not saved in the editor, so Karigar cannot tell which functions this change touches.",
+  "VS Code did not answer",
+  "VS Code found no other uses (it may not have read the whole project)",
+  "…… … in …… …",
+  "Places that use …"
 ]

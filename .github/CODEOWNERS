@@ -1,6 +1,5 @@
-# Who is asked to review changes. This is a placeholder: put your GitHub user name in,
-# then remove the "#" in front of the lines. See docs/GITHUB_SETUP.md.
+# Who is asked to review changes. Owner: Taha Kotwal. See docs/GITHUB_SETUP.md.
 #
-# *                    @your-github-username
-# /.github/            @your-github-username
-# /src/core/safety/    @your-github-username
+*                    @TahaKotwal12
+/.github/            @TahaKotwal12
+/src/core/safety/    @TahaKotwal12
