@@ -8,3 +8,7 @@ LICENSE
 .claude/
 # Written by the bench, exactly as the program writes them.
 bench/results/
+website/dist/
+# Copied from out/webview by the website.
+website/public/panel/main.js
+website/public/panel/main.css

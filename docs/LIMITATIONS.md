@@ -2,10 +2,8 @@
 
 What Karigar does **not** protect against, as found by the security checklist run (T28d), and where it stops under rough conditions and what it costs in speed and memory (T30b and T30c, at the end). Smaller feature limits are in `docs/REVIEW_NOTES.md`. Re-read this page before every release.
 
-## Before the first release (owner decisions)
-- **No conduct contact yet** in `CODE_OF_CONDUCT.md` (a placeholder).
-- **No real reporting contact yet.** `SECURITY.md` describes the private process but its contact is a placeholder. Fill it in or turn on GitHub private vulnerability reporting. The 7-day and 30-day promises in that file also need your agreement. This is why that checklist box is not ticked.
-- **The README's links point at `https://github.com/TahaKotwal12/karigar`** once packaged. They work only after that repository is public and the code is pushed.
+## Owner decisions still open
+- **There is no private contact until GitHub private vulnerability reporting is switched on.** `SECURITY.md` and `CODE_OF_CONDUCT.md` name the maintainer's GitHub profile, but GitHub has no private messages. Switch it on in the repository settings, under security. The 7-day and 30-day promises in `SECURITY.md` are the maintainer's to keep.
 - **Another extension is called KARIGAR** on Open VSX (a code audit tool by a different author). The full ids differ, but people may mix the two up. The owner chose to keep the name (T34).
 - `@testing-library/dom` and `@vitest/coverage-v8` are not on the dependency allow-list; `@vscode/vsce-sign` has a Microsoft license. All are development-only (`docs/DEPENDENCIES.md`).
 

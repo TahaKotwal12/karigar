@@ -10,7 +10,17 @@ const ZOD_WHOLE = {
 };
 
 export default tseslint.config(
-  { ignores: ['out/', 'dist/', 'coverage/', '.vscode-test/', 'node_modules/'] },
+  {
+    ignores: [
+      'out/',
+      'dist/',
+      'coverage/',
+      '.vscode-test/',
+      'node_modules/',
+      'website/dist/',
+      'website/public/panel/main.js',
+    ],
+  },
   ...tseslint.configs.recommended,
   {
     files: ['**/*.{ts,tsx,mts,cts}'],

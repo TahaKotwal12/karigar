@@ -2,7 +2,7 @@
 
 An AI coding agent for VS Code that works with the AI provider **you** choose, and **proves its work**.
 
-Status: early (version 0.1.0). Not yet on the VS Code Marketplace: you install it from a `.vsix` file.
+Status: early (version 0.1.0). Free on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=TahaKotwal.karigar).
 
 ## What is Karigar?
 
@@ -21,24 +21,22 @@ Why use it:
 
 You need **VS Code 1.146.0 or newer**. Install **git** too (2.32 or newer): Karigar uses it to take restore points.
 
-### 1. Get the `.vsix` file
+In VS Code open the **Extensions** view (`Ctrl+Shift+X`, on a Mac `Cmd+Shift+X`), search for **Karigar** and press **Install**. It is also on the [Marketplace page](https://marketplace.visualstudio.com/items?itemName=TahaKotwal.karigar).
 
-A `.vsix` is the install file of a VS Code extension. If someone gave you `karigar-0.1.0.vsix`, go to step 2. To build it yourself you need [Node.js](https://nodejs.org) 22.22.2 or newer and the project's source (clone or download it). Then, in a terminal inside the project folder:
+Or from a terminal: `code --install-extension TahaKotwal.karigar`
+
+Reload VS Code if it asks. A **Karigar** icon appears in the Activity Bar (the strip of icons at the side). Click it to open the chat.
+
+### Or build it yourself
+
+You need [Node.js](https://nodejs.org) 22.22.2 or newer and the project's source (clone or download it). In a terminal inside the project folder:
 
 ```
 npm ci
 npm run package
 ```
 
-This writes `karigar-0.1.0.vsix` into the project folder.
-
-### 2. Install it
-
-In VS Code open the **Extensions** view (`Ctrl+Shift+X`, on a Mac `Cmd+Shift+X`), open its `…` menu, choose **Install from VSIX…** and pick the file.
-
-Or from a terminal: `code --install-extension karigar-0.1.0.vsix`
-
-Reload VS Code if it asks. A **Karigar** icon appears in the Activity Bar (the strip of icons at the side). Click it to open the chat.
+This writes `karigar-0.1.0.vsix` (the install file of a VS Code extension) into the project folder. In the **Extensions** view open the `…` menu, choose **Install from VSIX…** and pick it, or run `code --install-extension karigar-0.1.0.vsix`.
 
 ## Try the demo (60 seconds, no key)
 

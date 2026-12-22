@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Karigar: the AI coding agent that proves its work</title>
+    <meta
+      name="description"
+      content="Karigar is a free, open-source AI coding agent for VS Code. It writes the tests first, runs them itself and shows you the proof. Works with any AI model, including free ones."
+    />
+    <meta name="theme-color" content="#c5321d" />
+    <meta
+      property="og:title"
+      content="Karigar: the AI coding agent that proves its work"
+    />
+    <meta
+      property="og:description"
+      content="Free and open source, for VS Code. It writes the tests first, runs them itself and shows you the proof."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="%SITE%/" />
+    <meta property="og:image" content="%SITE%/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="The word Karigar in huge letters on bright stripes, a brass hammer tapping the last letter. Below: The AI coding agent that proves its work."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- canonical -->
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/node_modules/@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script>
+      document.documentElement.classList.add('loading');
+    </script>
+  </head>
+  <body>
+    <div id="loader" role="status" aria-label="Loading Karigar">
+      <div class="bars" aria-hidden="true">
+        <div
+          class="bar"
+          style="
+            --i: 0;
+            --x: -1.5323em;
+            --w: 0.582em;
+            --c: #1f2a8c;
+            --tilt: -11deg;
+            --drop: 0.05em;
+            --top: 0.182em;
+          "
+        >
+          <span class="glyph">K</span
+          ><svg class="sparks" viewBox="-50 -50 100 100">
+            <path
+              d="M-22 0L-46 0M-20 -9L-42 -19M-14 -17L-30 -35M-6 -21L-12 -44M6 -21L12 -44M14 -17L30 -35M20 -9L42 -19M22 -0L46 -0"
+            />
+          </svg>
+        </div>
+        <div
+          class="bar"
+          style="
+            --i: 1;
+            --x: -0.9503em;
+            --w: 0.5035em;
+            --c: #0b7772;
+            --tilt: 13deg;
+            --drop: 0.12em;
+            --top: 0.316em;
+          "
+        >
+          <span class="glyph">a</span
+          ><svg class="sparks" viewBox="-50 -50 100 100">
+            <path
+              d="M-22 0L-46 0M-20 -9L-42 -19M-14 -17L-30 -35M-6 -21L-12 -44M6 -21L12 -44M14 -17L30 -35M20 -9L42 -19M22 -0L46 -0"
+            />
+          </svg>
+        </div>
+        <div
+          class="bar"
+          style="
+            --i: 2;
+            --x: -0.4468em;
+            --w: 0.37em;
+            --c: #a8154f;
+            --tilt: -15deg;
+            --drop: 0.02em;
+            --top: 0.316em;
+          "
+        >
+          <span class="glyph">r</span
+          ><svg class="sparks" viewBox="-50 -50 100 100">
+            <path
+              d="M-22 0L-46 0M-20 -9L-42 -19M-14 -17L-30 -35M-6 -21L-12 -44M6 -21L12 -44M14 -17L30 -35M20 -9L42 -19M22 -0L46 -0"
+            />
+          </svg>
+        </div>
+        <div
+          class="bar"
+          style="
+            --i: 3;
+            --x: -0.0767em;
+            --w: 0.2335em;
+            --c: #d98a0b;
+            --tilt: 17deg;
+            --drop: 0.1em;
+            --top: 0.182em;
+          "
+        >
+          <span class="glyph">i</span
+          ><svg class="sparks" viewBox="-50 -50 100 100">
+            <path
+              d="M-22 0L-46 0M-20 -9L-42 -19M-14 -17L-30 -35M-6 -21L-12 -44M6 -21L12 -44M14 -17L30 -35M20 -9L42 -19M22 -0L46 -0"
+            />
+          </svg>
+        </div>
+        <div
+          class="bar"
+          style="
+            --i: 4;
+            --x: 0.1568em;
+            --w: 0.502em;
+            --c: #1a6b43;
+            --tilt: -10deg;
+            --drop: 0.14em;
+            --top: 0.316em;
+          "
+        >
+          <span class="glyph">g</span
+          ><svg class="sparks" viewBox="-50 -50 100 100">
+            <path
+              d="M-22 0L-46 0M-20 -9L-42 -19M-14 -17L-30 -35M-6 -21L-12 -44M6 -21L12 -44M14 -17L30 -35M20 -9L42 -19M22 -0L46 -0"
+            />
+          </svg>
+        </div>
+        <div
+          class="bar"
+          style="
+            --i: 5;
+            --x: 0.6588em;
+            --w: 0.5035em;
+            --c: #5b2a86;
+            --tilt: 12deg;
+            --drop: 0.03em;
+            --top: 0.316em;
+          "
+        >
+          <span class="glyph">a</span
+          ><svg class="sparks" viewBox="-50 -50 100 100">
+            <path
+              d="M-22 0L-46 0M-20 -9L-42 -19M-14 -17L-30 -35M-6 -21L-12 -44M6 -21L12 -44M14 -17L30 -35M20 -9L42 -19M22 -0L46 -0"
+            />
+          </svg>
+        </div>
+        <div
+          class="bar"
+          style="
+            --i: 6;
+            --x: 1.1623em;
+            --w: 0.37em;
+            --c: #c5321d;
+            --tilt: -24deg;
+            --drop: 0.15em;
+            --top: 0.316em;
+          "
+        >
+          <span class="glyph">r</span
+          ><svg class="sparks" viewBox="-50 -50 100 100">
+            <path
+              d="M-22 0L-46 0M-20 -9L-42 -19M-14 -17L-30 -35M-6 -21L-12 -44M6 -21L12 -44M14 -17L30 -35M20 -9L42 -19M22 -0L46 -0"
+            />
+          </svg>
+        </div>
+        <div class="away-with-it">
+          <div class="carry">
+            <svg class="mallet" viewBox="0 0 200 120">
+              <path fill="#a9703f" d="M30 50H188Q198 50 198 60Q198 70 188 70H30Z" />
+              <path fill="#c98d55" d="M60 53H186V57H60Z" />
+              <path fill="#f3b32b" d="M27 8L43 8L58 44V84L66 92V112H4V92L12 84V44Z" />
+              <path fill="#ffd676" d="M27 8L33 8L24 46V84L18 92V112H4V92L12 84V44Z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+      <p class="words" aria-hidden="true">
+        <span>Knocking it straight.</span><span>Mind your fingers.</span
+        ><span>Nearly there.</span><span class="last">Verified. Come in.</span>
+      </p>
+    </div>
+    <a class="skip" href="#install">Skip to install</a>
+    <canvas id="workshop" aria-hidden="true"></canvas>
+
+    <header class="nav">
+      <a href="#top" class="brand"
+        ><img src="/icon.svg" alt="" width="34" height="34" />Karigar</a
+      >
+      <nav aria-label="Page">
+        <a href="#how">How it works</a>
+        <a href="#flow">Flow chart</a>
+        <a href="#try">Try it</a>
+        <a href="#features">Features</a>
+        <a href="https://github.com/TahaKotwal12/karigar">GitHub</a>
+      </nav>
+      <a class="button small" href="#install">Install free</a>
+    </header>
+
+    <main id="top">
+      <section class="hero" data-ink="light" data-station>
+        <p class="wordmark" aria-hidden="true">
+          <span>K</span><span>a</span><span>r</span><span>i</span><span>g</span
+          ><span>a</span><span>r</span>
+        </p>
+        <div class="hero-words">
+          <h1>The AI coding agent that proves its work.</h1>
+          <div class="hero-side">
+            <p>
+              Any AI can say “Done! It works!” Karigar’s Pipeline writes the tests first,
+              runs them itself, and shows you the result.
+            </p>
+            <p class="actions">
+              <a
+                class="button"
+                href="https://marketplace.visualstudio.com/items?itemName=TahaKotwal.karigar"
+                >Install for VS Code</a
+              >
+              <a class="plain" href="#how">Watch one get made</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div id="how" class="journey">
+        <article data-ink="dark" data-station style="--bg: #eadfcb; --fg: #241a12">
+          <div class="step">
+            <p class="who">1. Planner</p>
+            <h2>One big ask becomes small jobs.</h2>
+            <p>
+              The Planner splits your request into tasks and says how each one will be
+              checked. You read the plan first. Nothing starts until you approve it.
+            </p>
+          </div>
+        </article>
+        <article data-ink="light" data-station style="--bg: #1f2a8c; --fg: #fff">
+          <div class="step">
+            <p class="who">2. Architect</p>
+            <h2>Measure before you hit anything.</h2>
+            <p>
+              The Architect draws up each task: which files, which functions, what could
+              go wrong. No code yet. Your uncle’s building contractor could learn from
+              this.
+            </p>
+          </div>
+        </article>
+        <article data-ink="light" data-station style="--bg: #0b7772; --fg: #fff">
+          <div class="step">
+            <p class="who">3. Tester</p>
+            <h2>The test is made before the part.</h2>
+            <p>
+              The Tester writes the tests first, like cutting a steel gauge with exactly
+              the right hole. Karigar runs them straight away. They should fail, because
+              nothing has been built.
+            </p>
+          </div>
+        </article>
+        <article data-ink="light" data-station style="--bg: #a8154f; --fg: #fff">
+          <div class="step">
+            <p class="who">4. Developer</p>
+            <h2>Now it builds. Loudly.</h2>
+            <p>
+              The Developer writes the code until it fits. Some AIs, at 2&nbsp;a.m.,
+              quietly edit the test instead. This one is not allowed to touch the tests.
+            </p>
+          </div>
+        </article>
+        <article data-ink="light" data-station style="--bg: #17151f; --fg: #fff">
+          <div class="step">
+            <p class="who">5. Test run</p>
+            <h2>It fits, or it doesn’t.</h2>
+            <p>
+              No AI in this step. Karigar runs the tests itself and reads the real result,
+              then checks that nobody changed them. If the part doesn’t fit, it goes back
+              to the Developer.
+            </p>
+          </div>
+        </article>
+        <article data-ink="dark" data-station style="--bg: #bfd7ea; --fg: #13202b">
+          <div class="step">
+            <p class="who">6. Reviewer</p>
+            <h2>A second pair of eyes.</h2>
+            <p>
+              The Reviewer reads every changed line, separately from the one who wrote it.
+              It can send the work back. No “looks good to me” typed from the lunch queue.
+            </p>
+          </div>
+        </article>
+        <article data-ink="light" data-station style="--bg: #1a6b43; --fg: #fff">
+          <div class="step">
+            <p class="who">7. Report</p>
+            <h2 class="verdict">Verified.</h2>
+            <p>
+              All the tests run one last time. Then you get one of four verdicts:
+              Verified, Partial, Unverified or Failed. There is no “trust me, bro” option.
+              You keep the changes, or put everything back.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <section class="proof" data-ink="dark">
+        <h2>The same seven steps, in your editor.</h2>
+        <div class="reel">
+          <figure>
+            <div class="screen">
+              <img
+                src="/screens/04-pipeline-plan-gate.png"
+                alt="Karigar shows a plan with two tasks and waits for approval."
+                loading="lazy"
+                width="840"
+                height="1600"
+              />
+            </div>
+            <figcaption>
+              <b>First, the plan.</b> Change it, approve it or say no.
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="screen">
+              <img
+                src="/screens/17-pipeline-running-lanes.png"
+                alt="Each task shows its Architect, Tester, Developer, Test run and Reviewer steps."
+                loading="lazy"
+                width="840"
+                height="1600"
+              />
+            </div>
+            <figcaption>
+              <b>Then, the work.</b> Click any step to see what it is doing.
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="screen">
+              <img
+                src="/screens/05-pipeline-report-verified.png"
+                alt="A report with the verdict Verified, the tasks, and the files changed."
+                loading="lazy"
+                width="840"
+                height="1600"
+              />
+            </div>
+            <figcaption>
+              <b>Last, the proof.</b> Verdict, tasks, files, tokens and cost.
+            </figcaption>
+          </figure>
+        </div>
+        <p class="fine">Real Karigar screens, filled with sample data.</p>
+      </section>
+
+      <section id="try" class="demo" data-ink="light">
+        <div class="demo-words">
+          <h2>“One tiny change” is never one tiny change.</h2>
+          <p>
+            Before you approve an edit, Karigar shows who else uses that function. Go on,
+            press the button. This is the real panel, with a scripted answer.
+          </p>
+        </div>
+        <div class="window">
+          <div class="editor">
+            <p class="tab">trade.ts</p>
+            <pre id="code" aria-label="src/trade.ts"></pre>
+            <p class="note" id="demo-note" role="status">Waiting for you.</p>
+          </div>
+          <iframe
+            id="panel"
+            title="Karigar panel, a scripted demo"
+            src="/panel/index.html"
+            loading="lazy"
+          ></iframe>
+        </div>
+        <button class="plain" id="again" type="button">Play it again</button>
+      </section>
+
+      <section class="modes" data-ink="light" aria-label="Three ways to work">
+        <article class="mode" tabindex="0" style="--bg: #1f2a8c">
+          <h2>Ask</h2>
+          <div class="mode-body">
+            <p>
+              Answers questions about your code. It cannot change a thing, so ask it
+              anything, even the embarrassing ones.
+            </p>
+            <div class="screen">
+              <img
+                src="/screens/13-ask-offers-act.png"
+                alt="Ask mode explains that it can only read and offers to switch to Act."
+                loading="lazy"
+                width="840"
+                height="1600"
+              />
+            </div>
+          </div>
+        </article>
+        <article class="mode" tabindex="0" style="--bg: #a8154f">
+          <h2>Act</h2>
+          <div class="mode-body">
+            <p>
+              One helper edits files and runs commands. It asks before each one, and “Undo
+              last changes” is one click away.
+            </p>
+            <div class="screen">
+              <img
+                src="/screens/14-undo-last-changes.png"
+                alt="Act mode after renaming a method, with an Undo last changes button."
+                loading="lazy"
+                width="840"
+                height="1600"
+              />
+            </div>
+          </div>
+        </article>
+        <article class="mode" tabindex="0" style="--bg: #1a6b43">
+          <h2>Pipeline</h2>
+          <div class="mode-body">
+            <p>
+              The whole workshop you just scrolled through. For work that has to be right,
+              not just done.
+            </p>
+            <div class="screen">
+              <img
+                src="/screens/17-pipeline-running-lanes.png"
+                alt="Pipeline mode with two tasks and their steps."
+                loading="lazy"
+                width="840"
+                height="1600"
+              />
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="flow" class="flow" data-ink="dark">
+        <h2>The whole of Karigar, on one page.</h2>
+        <ul class="key">
+          <li class="you">You decide</li>
+          <li class="ai">An AI does it</li>
+          <li class="kari">Karigar does it, no AI</li>
+        </ul>
+        <div class="chart" id="chart">
+          <svg id="wires" aria-hidden="true"></svg>
+          <div class="top">
+            <p id="n-start" class="node you">
+              <b>You ask</b><span>In plain words, in VS Code. Then pick a mode.</span>
+            </p>
+          </div>
+          <div class="lane">
+            <h3>
+              <button type="button" class="lane-name" id="n-ask" data-lane="ask">
+                Ask
+              </button>
+            </h3>
+            <ol>
+              <li id="n-ask1" class="node ai">
+                <b>Reads your code</b><span>Only looks. It cannot change a file.</span>
+              </li>
+              <li id="n-ask2" class="node ai">
+                <b>Answers you</b><span>With file names and line numbers.</span>
+              </li>
+            </ol>
+            <p class="say" id="say" aria-hidden="true">
+              Pick Ask, Act or Pipeline to follow it.
+            </p>
+          </div>
+          <div class="lane">
+            <h3>
+              <button type="button" class="lane-name" id="n-act" data-lane="act">
+                Act
+              </button>
+            </h3>
+            <ol>
+              <li id="n-act1" class="node ai">
+                <b>Suggests a change</b
+                ><span>One helper reads the code and writes an edit.</span>
+              </li>
+              <li id="n-act2" class="node kari">
+                <b>Shows the change</b
+                ><span>What is different, and who else uses it.</span>
+              </li>
+              <li id="n-act3" class="node you">
+                <b>Yes or no?</b><span>Say no and nothing is changed.</span>
+              </li>
+              <li id="n-act4" class="node kari">
+                <b>Saves, then edits</b
+                ><span>A restore point first, then your file.</span>
+              </li>
+              <li id="n-act5" class="node you">
+                <b>Keep or undo</b><span>One click puts it back.</span>
+              </li>
+            </ol>
+          </div>
+          <div class="lane pipe">
+            <h3>
+              <button type="button" class="lane-name" id="n-pipe" data-lane="pipe">
+                Pipeline
+              </button>
+            </h3>
+            <ol>
+              <li id="n-plan" class="node ai">
+                <b>Planner</b><span>Splits the work into small jobs.</span>
+              </li>
+              <li id="n-gate" class="node you">
+                <b>Plan OK?</b><span>Change it, approve it or stop.</span>
+              </li>
+              <li id="n-arch" class="node ai">
+                <b>Architect</b><span>Designs one job.</span>
+              </li>
+              <li id="n-test" class="node ai">
+                <b>Tester</b><span>Writes its tests. They should fail at first.</span>
+              </li>
+              <li id="n-dev" class="node ai">
+                <b>Developer</b><span>Writes the code. Cannot touch the tests.</span>
+              </li>
+              <li id="n-run" class="node kari">
+                <b>Test run</b><span>No pass? Back to the Developer.</span>
+              </li>
+              <li id="n-rev" class="node ai">
+                <b>Reviewer</b
+                ><span>Can send it back. If it’s good, on to the next job.</span>
+              </li>
+              <li id="n-all" class="node kari" style="grid-area: 2/7">
+                <b>All tests again</b><span>The whole project, one last time.</span>
+              </li>
+              <li id="n-verdict" class="node kari" style="grid-area: 2/6">
+                <b>Verdict</b><span>Verified, Partial, Unverified or Failed.</span>
+              </li>
+              <li id="n-keep" class="node you" style="grid-area: 2/5">
+                <b>Keep or restore</b><span>The final word is yours.</span>
+              </li>
+            </ol>
+            <p class="stuck">
+              <b>Stuck?</b> After 3 tries at one job, Karigar stops and asks you. You can
+              change that number.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="features" data-ink="dark">
+        <details name="feature" open>
+          <summary>Bring any AI model</summary>
+          <div class="feature">
+            <p>
+              Gemini, OpenRouter, OpenAI, Anthropic, Groq, DeepSeek, Mistral and more, or
+              a model on your own computer with Ollama or LM Studio. Several have free
+              options. You can give each role a different model.
+            </p>
+            <div class="screen">
+              <img
+                src="/screens/07-settings-providers.png"
+                alt="Settings page listing AI providers."
+                loading="lazy"
+                width="1120"
+                height="3000"
+              />
+            </div>
+          </div>
+        </details>
+        <details name="feature">
+          <summary>It knows when to say no</summary>
+          <div class="feature">
+            <p>
+              Every command asks first, unless you allow the read-only ones. Dangerous
+              ones, like <code>git push</code>, are refused. Files outside your folder are
+              off limits, and reading secrets such as <code>.env</code> needs your yes.
+            </p>
+            <div class="screen">
+              <img
+                src="/screens/12-command-approval-refused.png"
+                alt="Karigar runs the tests and refuses to push."
+                loading="lazy"
+                width="840"
+                height="1600"
+              />
+            </div>
+          </div>
+        </details>
+        <details name="feature">
+          <summary>Finds its way in big projects</summary>
+          <div class="feature">
+            <p>
+              It looks up where a function lives and who uses it, then reads only the
+              lines it needs. It uses the language extensions you already have:
+              TypeScript, Java, C++, Python, C#, Go, Rust and more.
+            </p>
+            <div class="screen">
+              <img
+                src="/screens/03-explains-project.png"
+                alt="Karigar answers where settleTrade is used, with file names and lines."
+                loading="lazy"
+                width="840"
+                height="1600"
+              />
+            </div>
+          </div>
+        </details>
+        <details name="feature">
+          <summary>Reads Word, Excel and PDF</summary>
+          <div class="feature">
+            <p>
+              Attach a brief, a spreadsheet or a screenshot of the bug. It can make Word,
+              Excel and PDF files too, once you have seen the words. Pictures need a model
+              that can see.
+            </p>
+            <div class="screen">
+              <img
+                src="/screens/11-attachments-paperclip.png"
+                alt="A Word file, an Excel file and a picture attached to a message."
+                loading="lazy"
+                width="840"
+                height="1600"
+              />
+            </div>
+          </div>
+        </details>
+        <details name="feature">
+          <summary>Plugs into your tools</summary>
+          <div class="feature">
+            <p>
+              Connect Figma, GitHub, Playwright and other tools through MCP, a common plug
+              for AI tools. Switch each one on or off from the settings page.
+            </p>
+            <div class="screen">
+              <img
+                src="/screens/08-settings-plugins-mcp.png"
+                alt="The plug-in tools list with switches."
+                loading="lazy"
+                width="1120"
+                height="1400"
+              />
+            </div>
+          </div>
+        </details>
+        <details name="feature">
+          <summary>Stops before the bill does</summary>
+          <div class="feature">
+            <p>
+              Set a limit on tokens and money for each run. Karigar stops when it gets
+              there. The money limit needs a model whose price is known. You also choose
+              what may go ahead without asking.
+            </p>
+            <div class="screen">
+              <img
+                src="/screens/09-settings-safety-budget.png"
+                alt="Safety and budget settings."
+                loading="lazy"
+                width="1120"
+                height="2200"
+              />
+            </div>
+          </div>
+        </details>
+        <details name="feature">
+          <summary>Quick from the keyboard</summary>
+          <div class="feature">
+            <p>
+              Type <code>/</code> for commands and <code>@</code> to add a file. Highlight
+              code, right-click, and choose “Ask Karigar About This” or “Fix with
+              Karigar”.
+            </p>
+            <div class="screen">
+              <img
+                src="/screens/10-slash-commands.png"
+                alt="The list of slash commands."
+                loading="lazy"
+                width="840"
+                height="1600"
+              />
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="honest" data-ink="light">
+        <h2>What it can’t do yet</h2>
+        <ul>
+          <li>
+            <b>It is version 0.1.</b> Our tests use pretend AI answers. We have not yet
+            tried the full Pipeline by hand with a real AI service, so expect rough edges
+            and tell us about them.
+          </li>
+          <li>
+            <b>It is not a locked room.</b> A command you approve runs on your computer
+            like any other. Read before you click.
+          </li>
+          <li>
+            <b>Free models can be slow.</b> A long Pipeline run is a good time to make
+            chai.
+          </li>
+        </ul>
+        <p>
+          No tracking and no account with us. Your code goes only to the AI service and
+          plug-ins you choose.
+        </p>
+      </section>
+
+      <section id="install" class="install" data-ink="dark">
+        <h2>Put it to work.</h2>
+        <ol>
+          <li>
+            <b>Install it.</b> Search for Karigar in the VS Code Extensions tab, or use
+            the button.
+          </li>
+          <li><b>Pick an AI.</b> Paste a key, or choose a model on your own computer.</li>
+          <li><b>Ask for something real.</b> Choose Pipeline and watch it work.</li>
+        </ol>
+        <p class="actions">
+          <a
+            class="button"
+            href="https://marketplace.visualstudio.com/items?itemName=TahaKotwal.karigar"
+            >Install for VS Code</a
+          >
+          <button class="copy" type="button" id="copy">
+            <code>code --install-extension TahaKotwal.karigar</code><span>Copy</span>
+          </button>
+        </p>
+      </section>
+    </main>
+
+    <footer data-ink="light">
+      <p class="hindi" lang="hi">कारीगर</p>
+      <div class="foot">
+        <p>
+          Karigar means a skilled craftsman in Hindi and Urdu.<br />Built by Taha Kotwal.
+          Open source under Apache-2.0.
+        </p>
+        <p class="links">
+          <a href="/licences.txt">Font and library licences</a>
+          <a href="https://github.com/TahaKotwal12/karigar">Source code</a>
+          <a href="https://github.com/TahaKotwal12/karigar/issues">Report a problem</a>
+          <a href="https://github.com/TahaKotwal12/karigar/blob/main/docs/FEATURES.md"
+            >Every feature</a
+          >
+          <a href="https://github.com/TahaKotwal12/karigar/blob/main/docs/LIMITATIONS.md"
+            >Every limit</a
+          >
+        </p>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+<!-- A craftsman's hammer: a wooden handle and a gold head, with a darker gold underside.
+     Turn it into media/icon.png with: node scripts/make-icon.mjs
+     Only rect, polygon and polyline are understood by that script. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect x="0" y="0" width="128" height="128" rx="26" fill="#1f2328"/>
+  <polyline points="32,104 80,56" stroke="#c9a27a" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="106,66.6 90.6,82.2 53.8,45.4 69.4,29.8" fill="#f2c14e"/>
+  <polygon points="98.4,74.4 90.6,82.2 53.8,45.4 61.6,37.6" fill="#d9a62e"/>
+</svg>

@@ -11,3 +11,5 @@ bench/results/*.local.json
 .karigar/runs/
 # Files made while showing the extension off
 demo/
+# Files made for the launch video (pictures, scripts, prompts)
+launch-kit/

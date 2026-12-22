@@ -106,4 +106,3 @@ New Task, Stop, Open Settings, Set API Key, Test Provider Connection, Open Last 
 - Pictures inside Pipeline runs.
 - Only the first folder of a multi-folder workspace is used.
 - Trying each real AI service by hand, and a very large real project.
-- Not on the VS Code Marketplace yet: install from a `.vsix` file.
