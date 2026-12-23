@@ -32,7 +32,7 @@ npm run package
 $t = "$env:USERPROFILE\karigar-t35"
 $p = "openrouter"
 node scripts/practice-folder.mjs ts-add-feature "$t\$p"
-code --user-data-dir "$t\profile-$p" --extensions-dir "$t\ext-$p" --install-extension karigar-0.1.1.vsix
+code --user-data-dir "$t\profile-$p" --extensions-dir "$t\ext-$p" --install-extension karigar-0.1.2.vsix
 code --user-data-dir "$t\profile-$p" --extensions-dir "$t\ext-$p" "$t\$p"
 ```
 

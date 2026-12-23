@@ -23,9 +23,9 @@ The official VS Code publishing page (read 2026-12-10) says Azure DevOps **globa
 
 ## Steps
 1. `npm ci && npm run lint && npm run typecheck && npm test && npm run build`
-2. `npm run package` produces `karigar-0.1.1.vsix`. Try it as under "Try the .vsix in a clean profile" below.
+2. `npm run package` produces `karigar-0.1.2.vsix`. Try it as under "Try the .vsix in a clean profile" below.
 3. Put the code on GitHub (first time only). Do "Before the first push" in [GITHUB_SETUP.md](GITHUB_SETUP.md), create an **empty public** repository named `karigar`, then run `git remote add origin https://github.com/TahaKotwal12/karigar.git` and `git push -u origin master`.
-   Then tag. The tag must match `version` in `package.json`: for `0.1.1` use `git tag v0.1.1`. For another number, change `version` first (the `.vsix` name and the README change with it) and commit. Push the tag with `git push origin v0.1.1`. (If you renamed your branch to `main`, push `main` instead of `master`.)
+   Then tag. The tag must match `version` in `package.json`: for `0.1.2` use `git tag v0.1.2`. For another number, change `version` first (the `.vsix` name and the README change with it) and commit. Push the tag with `git push origin v0.1.2`. (If you renamed your branch to `main`, push `main` instead of `master`.)
    **Pushing the tag starts the release workflow**, which publishes and creates the GitHub Release by itself. In that case do not do steps 4 and 5 by hand.
 4. Publish: `npx @vscode/vsce publish -p <PAT>` and `npx ovsx publish <file>.vsix -p <token>`.
    Put tokens in your shell only for that command. For the release workflow, save `VSCE_PAT` and `OVSX_PAT` as secrets of the `release` environment, not of the whole repository ([GITHUB_SETUP.md](GITHUB_SETUP.md)).
@@ -38,11 +38,11 @@ A "clean profile" is a VS Code with no settings and no other extensions, like tr
 npm ci
 npm run package
 $clean = "$env:TEMP\karigar-clean"
-code --user-data-dir "$clean\data" --extensions-dir "$clean\ext" --install-extension karigar-0.1.1.vsix
+code --user-data-dir "$clean\data" --extensions-dir "$clean\ext" --install-extension karigar-0.1.2.vsix
 code --user-data-dir "$clean\data" --extensions-dir "$clean\ext"
 ```
 
-You should see `successfully installed`, then a new VS Code window with a **Karigar** icon in the Activity Bar. Run [the demo in the README](../README.md#try-the-demo-60-seconds-no-key). Your normal VS Code is not touched. To install it in your normal VS Code instead: `code --install-extension karigar-0.1.1.vsix`.
+You should see `successfully installed`, then a new VS Code window with a **Karigar** icon in the Activity Bar. Run [the demo in the README](../README.md#try-the-demo-60-seconds-no-key). Your normal VS Code is not touched. To install it in your normal VS Code instead: `code --install-extension karigar-0.1.2.vsix`.
 
 ## What is in the .vsix
 Built in T34: about 376 KB, 10 files of ours plus 2 that vsce adds. `.vscodeignore` leaves out everything except these:

@@ -1,6 +1,6 @@
 # Karigar: everything it can do
 
-*Karigar* is the Hindi and Urdu word for a skilled craftsman. This page lists what is built today (version 0.1.1).
+*Karigar* is the Hindi and Urdu word for a skilled craftsman. This page lists what is built today (version 0.1.2).
 
 **How sure are we?** Every feature below is built and tested with **pretend AI answers and a real VS Code**. Almost none of it has been tried by hand with each real AI service yet. The honest list of weak spots is in [LIMITATIONS.md](LIMITATIONS.md).
 

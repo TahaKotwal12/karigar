@@ -2,7 +2,7 @@
   "name": "karigar",
   "displayName": "Karigar",
   "description": "AI coding agent that works with any LLM provider and proves its work.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "TahaKotwal",
   "author": {
     "name": "Taha Kotwal",
@@ -27,8 +27,7 @@
   },
   "categories": [
     "AI",
-    "Chat",
-    "Testing"
+    "Chat"
   ],
   "keywords": [
     "ai",
@@ -39,6 +38,7 @@
     "bring your own key",
     "multi-agent",
     "tdd",
+    "testing",
     "code review",
     "karigar"
   ],

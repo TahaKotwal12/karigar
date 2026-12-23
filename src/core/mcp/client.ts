@@ -64,7 +64,7 @@ export async function hello(transport: McpTransport, signal?: AbortSignal) {
     {
       protocolVersion: PROTOCOL,
       capabilities: {},
-      clientInfo: { name: 'karigar', version: '0.1.1' },
+      clientInfo: { name: 'karigar', version: '0.1.2' },
     },
     signal,
   );

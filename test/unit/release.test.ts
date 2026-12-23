@@ -75,7 +75,7 @@ describe('the store listing', () => {
   });
 
   it('can be found by category and keyword when someone searches', () => {
-    expect(manifest.categories).toEqual(['AI', 'Chat', 'Testing']);
+    expect(manifest.categories).toEqual(['AI', 'Chat']);
     const keywords = manifest.keywords as string[];
     expect(keywords.length).toBeGreaterThan(5);
     expect(keywords.length).toBeLessThanOrEqual(30);

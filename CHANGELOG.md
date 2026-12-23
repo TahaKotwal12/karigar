@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.1.1 (not published yet)
+## 0.1.2
+
+- The Marketplace page lists Karigar under AI and Chat, no longer under Testing.
+
+## 0.1.1
 
 Fixes found by running Karigar with a real free Gemini key.
 

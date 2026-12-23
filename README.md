@@ -2,7 +2,7 @@
 
 An AI coding agent for VS Code that works with the AI provider **you** choose, and **proves its work**.
 
-Status: early (version 0.1.1). Free on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=TahaKotwal.karigar).
+Status: early (version 0.1.2). Free on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=TahaKotwal.karigar).
 
 ## What is Karigar?
 
@@ -36,7 +36,7 @@ npm ci
 npm run package
 ```
 
-This writes `karigar-0.1.1.vsix` (the install file of a VS Code extension) into the project folder. In the **Extensions** view open the `…` menu, choose **Install from VSIX…** and pick it, or run `code --install-extension karigar-0.1.1.vsix`.
+This writes `karigar-0.1.2.vsix` (the install file of a VS Code extension) into the project folder. In the **Extensions** view open the `…` menu, choose **Install from VSIX…** and pick it, or run `code --install-extension karigar-0.1.2.vsix`.
 
 ## Try the demo (60 seconds, no key)
 
