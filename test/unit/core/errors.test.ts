@@ -57,6 +57,28 @@ describe('errors', () => {
     );
   });
 
+  it.each([
+    [1000, 'in 1 second.'],
+    [59_000, 'in 59 seconds.'],
+    [600_000, 'in about 10 minutes.'],
+    [41_053_000, 'in about 11 hours.'],
+  ])('says a wait of %i ms in words people use', (retryAfterMs, words) => {
+    expect(new errors.RateLimitError({ retryAfterMs }).userMessage).toContain(words);
+  });
+
+  it.each([
+    [41_053_000, 'in about 11 hours'],
+    [5000, 'tomorrow'],
+    [undefined, 'tomorrow'],
+  ])("says that the day's limit is used up (wait %s)", (retryAfterMs, words) => {
+    const error = new errors.RateLimitError({ retryAfterMs, daily: true });
+
+    expect(error.userMessage).toContain("Today's limit for this model is used up.");
+    expect(error.userMessage).toContain(words);
+    expect(error.userMessage).toContain('pick another model');
+    expect(error.retryable).toBe(false);
+  });
+
   it.each([undefined, -5, Number.NaN])('omits the wait when retry-after is %s', (ms) => {
     const error = new errors.RateLimitError({ retryAfterMs: ms });
 

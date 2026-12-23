@@ -2,6 +2,7 @@
  * Builds the request for the next turn so that it fits the model: first cap
  * oversized tool results, then trim old ones, and only then summarise.
  */
+import type { RetryOptions } from '../providers/retry';
 import type { ChatRequest } from '../providers/types';
 import type { Message, ModelCaps, Usage } from '../types';
 import { condense, cutPoints, openingOf, type Summarizer } from './condense';
@@ -89,7 +90,12 @@ export class ContextManager {
   }
 
   /** `force` is for when the provider has already said the request is too long. */
-  async build(input: ChatRequest, signal: AbortSignal, force = false): Promise<Built> {
+  async build(
+    input: ChatRequest,
+    signal: AbortSignal,
+    force = false,
+    onRetry?: RetryOptions['onRetry'],
+  ): Promise<Built> {
     const budget = budgetFor(this.options.caps(input.model));
     const over = (messages: Message[]) =>
       this.size({ ...input, messages }) > budget.condenseAt;
@@ -110,7 +116,8 @@ export class ContextManager {
       const cut = this.tailStart(messages, limit);
       // Cutting at 1 would only replace the request with a longer one.
       if (cut !== undefined && cut > 1) {
-        const result = await condense(this.options.summarizer, messages, cut, signal);
+        const { summarizer } = this.options;
+        const result = await condense(summarizer, messages, cut, signal, onRetry);
         ({ messages, usage: summaryUsage, warning } = result);
         condensed = true;
       }

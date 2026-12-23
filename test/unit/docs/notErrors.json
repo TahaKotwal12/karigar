@@ -207,7 +207,6 @@
   "Go back",
   "Go back to a checkpoint (opens the Pipeline view)",
   "Google Gemini",
-  "Google offers a free tier; check its current limits.",
   "Here is my report.",
   "Hosted open models.",
   "How are the tests run?",
@@ -446,7 +445,6 @@
   "Treat pattern as a regular expression",
   "Trust the folder (the banner at the top of VS Code) to use Act and Pipeline.",
   "Try again",
-  "Try again in … seconds.",
   "Try again. If it keeps happening, run \"Karigar: Test Provider Connection\" to check your model.",
   "Try it on your own project:",
   "Describe a change. Enter sends, @ adds a file, / lists commands.",
@@ -852,5 +850,10 @@
   "VS Code did not answer",
   "VS Code found no other uses (it may not have read the whole project)",
   "…… … in …… …",
-  "Places that use …"
+  "Places that use …",
+  "in …",
+  "Try again in ….",
+  "… Nothing is counted as proven. … of … tasks had passed.",
+  "… could not go on: …",
+  "Free tier: the flash-lite models allow the most. Bigger ones may stop after 20 requests a day."
 ]

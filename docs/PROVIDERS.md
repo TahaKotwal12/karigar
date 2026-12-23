@@ -57,7 +57,7 @@ AuthError, RateLimitError, ContextLengthError, TimeoutError, NetworkError, Provi
 Each has a `userMessage` in plain words and a `retryable` flag.
 
 ## Retry policy
-Exponential backoff with jitter, max 4 tries for retryable errors, honour Retry-After, never retry after the first token streamed unless the caller opts in.
+Exponential backoff with jitter, max 4 tries for retryable errors (8 tries and 3 minutes of waiting in all when a rate limit says when to come back), honour Retry-After but never wait less than the backoff step, no retry when the limit of the whole day is used up, tell the person about waits of 3 seconds or more, never retry after the first token streamed unless the caller opts in.
 
 ## Security
 Keys live only in VS Code SecretStorage. Settings JSON stores only provider ids, base URLs and model names. Redact keys in every log. HTTPS required except localhost and private-network URLs

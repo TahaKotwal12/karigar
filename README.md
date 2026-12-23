@@ -2,7 +2,7 @@
 
 An AI coding agent for VS Code that works with the AI provider **you** choose, and **proves its work**.
 
-Status: early (version 0.1.0). Free on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=TahaKotwal.karigar).
+Status: early (version 0.1.1). Free on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=TahaKotwal.karigar).
 
 ## What is Karigar?
 
@@ -36,7 +36,7 @@ npm ci
 npm run package
 ```
 
-This writes `karigar-0.1.0.vsix` (the install file of a VS Code extension) into the project folder. In the **Extensions** view open the `…` menu, choose **Install from VSIX…** and pick it, or run `code --install-extension karigar-0.1.0.vsix`.
+This writes `karigar-0.1.1.vsix` (the install file of a VS Code extension) into the project folder. In the **Extensions** view open the `…` menu, choose **Install from VSIX…** and pick it, or run `code --install-extension karigar-0.1.1.vsix`.
 
 ## Try the demo (60 seconds, no key)
 
@@ -60,7 +60,7 @@ Pick one. Free tiers and model names change; check the provider's own page. Deta
 **Hosted, nothing to install (Google Gemini free tier):**
 
 1. Create a key at `https://aistudio.google.com/apikey`.
-2. In the Karigar welcome card press **Google Gemini**, keep the model name or type another, paste the key, press **Save and test**.
+2. In the Karigar welcome card press **Google Gemini**, keep the model name or type another, paste the key, press **Save and test**. Keep a `flash-lite` model on the free tier: a bigger model may allow only 20 requests a day, and one small task needs about 5 to 10.
 3. When it says it works, press **Explain this project**, or type your own request.
 
 **On your own computer (Ollama, no key):**

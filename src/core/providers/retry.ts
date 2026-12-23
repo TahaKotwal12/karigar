@@ -2,7 +2,7 @@ import { AbortedError, KarigarError, ProviderError, RateLimitError } from '../er
 import type { StreamEvent } from '../types';
 
 export interface RetryOptions {
-  /** Total tries, including the first. */
+  /** Total tries, including the first. Left out: 4, or 8 while a rate limit is waited out. */
   maxTries?: number;
   baseDelayMs?: number;
   maxDelayMs?: number;
@@ -15,6 +15,14 @@ export interface RetryOptions {
   random?: () => number;
   onRetry?: (info: { attempt: number; delayMs: number; error: KarigarError }) => void;
 }
+
+const MAX_TRIES = 4;
+const MAX_RATE_LIMIT_TRIES = 8;
+/** All waits of one request together. A free tier's "per minute" limit fits in it. */
+const MAX_RATE_LIMIT_WAIT_MS = 180_000;
+
+/** What the caller of one request may choose; the rest is set per provider. */
+export type TryOptions = Pick<RetryOptions, 'maxTries' | 'onRetry'>;
 
 /** A timer that rejects with AbortedError when the signal aborts. */
 export function sleep(ms: number, signal?: AbortSignal): Promise<void> {
@@ -31,6 +39,9 @@ export function sleep(ms: number, signal?: AbortSignal): Promise<void> {
     signal?.addEventListener('abort', onAbort, { once: true });
   });
 }
+
+/** True when a provider's words say that the allowance of a whole day is gone. */
+export const isDailyLimit = (details: string) => /per[-_ ]?day/i.test(details);
 
 /** Reads a Retry-After header (seconds or an HTTP date) as milliseconds. */
 export function parseRetryAfter(
@@ -54,7 +65,8 @@ function delayFor(error: KarigarError, attempt: number, options: RetryOptions): 
     error instanceof RateLimitError || error instanceof ProviderError
       ? error.retryAfterMs
       : undefined;
-  return asked ?? backoff;
+  // "Try again in 0 seconds" is common and wrong: never wait less than the usual step.
+  return Math.max(asked ?? 0, backoff);
 }
 
 const OUTPUT_EVENTS = new Set<StreamEvent['type']>([
@@ -74,6 +86,7 @@ export async function* retryStream(
 ): AsyncGenerator<StreamEvent> {
   const { signal } = options;
   const wait = options.sleep ?? sleep;
+  let waitedMs = 0;
 
   for (let attempt = 1; ; attempt++) {
     if (signal?.aborted) throw new AbortedError();
@@ -95,11 +108,12 @@ export async function* retryStream(
       if (usage) yield usage;
       return;
     } catch (error) {
-      const delayMs = retryDelay(error, attempt, sawOutput, options);
+      const delayMs = retryDelay(error, attempt, sawOutput, waitedMs, options);
       if (delayMs === undefined) {
         if (usage) yield usage;
         throw error;
       }
+      waitedMs += delayMs;
       await wait(delayMs, signal);
     }
   }
@@ -110,14 +124,19 @@ function retryDelay(
   error: unknown,
   attempt: number,
   sawOutput: boolean,
+  waitedMs: number,
   options: RetryOptions,
 ): number | undefined {
-  const { maxTries = 4, maxRetryAfterMs = 120_000 } = options;
+  const { maxRetryAfterMs = 120_000 } = options;
   if (!(error instanceof KarigarError) || !error.retryable) return undefined;
+  // The provider said when to come back, so it is worth more tries than a failure.
+  const limited = error instanceof RateLimitError && error.retryAfterMs !== undefined;
+  const maxTries = options.maxTries ?? (limited ? MAX_RATE_LIMIT_TRIES : MAX_TRIES);
   if (attempt >= maxTries) return undefined;
   if (sawOutput && !options.retryAfterOutput) return undefined;
   const delayMs = delayFor(error, attempt, options);
   if (delayMs > maxRetryAfterMs) return undefined;
+  if (limited && waitedMs + delayMs > MAX_RATE_LIMIT_WAIT_MS) return undefined;
   options.onRetry?.({ attempt, delayMs, error });
   return delayMs;
 }

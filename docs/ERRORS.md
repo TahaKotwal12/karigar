@@ -29,6 +29,10 @@ obvious.
 |---|---|---|
 | The provider rejected your API key. Check the key and try again. | The key is wrong, expired, or belongs to another provider. | Run "Karigar: Set API Key" and paste the key again. |
 | The provider says you are sending too many requests. … | You reached the provider's rate limit (free tiers are small). | Wait, then send again, or pick another model. |
+| Today's limit for this model is used up. Try again …, or pick another model now. | The free (or paid) allowance for one day is gone. | Pick another model in Settings, or come back later. For free Gemini, the `flash-lite` models allow the most. |
+| Pick another model in Settings, or come back later. | The advice under the message above. | Do what it says. |
+| The provider's request limit was reached. Waiting …, then carrying on by itself. | Free tiers allow only a few requests a minute. | Nothing: Karigar carries on by itself. Press Stop if you do not want to wait. |
+| The provider did not answer properly. Trying again in …. | The connection or the provider had a problem. | Nothing: Karigar tries again a few times by itself. |
 | The conversation is too long for this model. Start a new task or pick a bigger model. | The chat no longer fits what the model can read at once. | Start a new task or pick a model with a bigger context window. |
 | The request took too long and was stopped. Try again. | The provider did not answer in time. | Try again; for a model on your computer, pick a smaller one. |
 | Could not reach the provider. Check your connection and the base URL. | No internet, wrong address, or the local server is not running. | Check the connection and the base URL; start Ollama or LM Studio if you use them. |
@@ -273,7 +277,8 @@ obvious.
 |---|---|---|
 | No automated tests were run, so nothing here is proven to work. | No tests were run. | Check the work by hand, or set a test command and run again. |
 | Test files were changed while the code was written, so the test result cannot be trusted. | Test files changed while the code was written. | Read the changed tests before relying on the result. |
-| The run did not finish normally (it was stopped or its changes were put back), so nothing is counted as proven. … of … tasks had passed. | It was stopped or its changes were put back. | Start a new run. |
+| The run did not finish normally (it was stopped or its changes were put back). | It was stopped or its changes were put back. | Start a new run. |
+| The run ended early, because a helper could not go on: … | The AI service stopped answering, for example because a free limit was used up. The message after the colon says what. | Follow that message, then run the task again. |
 | The final check of the whole project did not run. | The run ended before the last test run. | Run your tests yourself. |
 | Some tasks did not pass. | At least one task failed its checks. | Open the report, fix or rerun those tasks. |
 | The final check of the whole project failed. | The tests of the whole project fail. | Read the test output in the report, or press Restore. |

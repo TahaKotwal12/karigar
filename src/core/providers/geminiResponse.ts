@@ -12,6 +12,7 @@ import {
 } from '../errors';
 import { newId } from '../ids';
 import type { StopReason, StreamEvent } from '../types';
+import { isDailyLimit } from './retry';
 import type { SSEEvent } from './sse';
 
 const text = z.string().nullish();
@@ -71,7 +72,7 @@ function byStatus(status: number, details: string, redact: Redact): KarigarError
   if (/API_KEY_INVALID|API key not valid/i.test(details)) return new AuthError();
   if (TOO_LONG.test(details)) return new ContextLengthError();
   if (status === 401 || status === 403) return new AuthError();
-  if (status === 429) return new RateLimitError();
+  if (status === 429) return new RateLimitError({ daily: isDailyLimit(details) });
   return new ProviderError(status, redact(details).slice(0, 2000), redact);
 }
 
@@ -82,9 +83,9 @@ function byStatus(status: number, details: string, redact: Redact): KarigarError
 export function geminiHttpError(status: number, body: string): KarigarError | undefined {
   if (status === 429) {
     const delay = /"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"/.exec(body)?.[1];
-    return delay
-      ? new RateLimitError({ retryAfterMs: Math.ceil(Number(delay) * 1000) })
-      : undefined;
+    if (!delay) return undefined;
+    const daily = /"quotaId"\s*:\s*"[^"]*PerDay/.test(body);
+    return new RateLimitError({ retryAfterMs: Math.ceil(Number(delay) * 1000), daily });
   }
   if (status !== 400) return undefined;
   if (/API_KEY_INVALID|API key not valid/i.test(body)) return new AuthError();

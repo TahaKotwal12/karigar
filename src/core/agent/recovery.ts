@@ -1,6 +1,7 @@
 /** When the model says "too long", shorten the conversation and try once more. */
 import { ContextLengthError } from '../errors';
 import type { ChatRequest } from '../providers/types';
+import type { RetryOptions } from '../providers/retry';
 import type { Built, ContextManager } from './context';
 
 export async function* streamWithRecovery<E>(
@@ -10,8 +11,9 @@ export async function* streamWithRecovery<E>(
   /** Called before each attempt: keep its history and count its summary cost. */
   onBuilt: (built: Built) => void,
   signal: AbortSignal,
+  onRetry?: RetryOptions['onRetry'],
 ): AsyncGenerator<E> {
-  const first = await context.build(input, signal);
+  const first = await context.build(input, signal, false, onRetry);
   onBuilt(first);
   let started = false;
   try {
@@ -28,6 +30,7 @@ export async function* streamWithRecovery<E>(
       { ...input, messages: first.messages },
       signal,
       true,
+      onRetry,
     );
     onBuilt(second);
     const shorter =

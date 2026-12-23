@@ -19,9 +19,9 @@ The free options come first.
 
 ## Google Gemini
 
-- Cost: Google offers a free tier; check its current limits.
+- Cost: Google offers a free tier; check its current limits. On 2026-12-24 one free key was allowed 15 requests a minute on the `flash-lite` models, but only 5 a minute and 20 a day on `gemini-3.8-flash`. A small Act task took about 5 to 12 requests and a small Pipeline run about 60.
 - Address: `https://generativelanguage.googleapis.com/v1beta`
-- Example models: `gemini-3.8-flash`, `gemini-4-hydrogen`
+- Example models: `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`, `gemini-3.8-flash`, `gemini-4-hydrogen`
 - Key: create one at `https://aistudio.google.com/apikey`. [Documentation](https://ai.google.dev/gemini-api/docs)
 - Note: uses Google's own API format, not the OpenAI one.
 

@@ -92,6 +92,21 @@ describe('http', () => {
     expect(error).toMatchObject({ name: 'ProviderError', retryAfterMs: 3000 });
   });
 
+  it.each([
+    ['free-models-per-day', undefined, false],
+    ['tokens per day', '41000', false],
+    // Back in a moment, so worth waiting for, whatever the words say.
+    ['tokens per day', '7', true],
+    ['requests per minute', undefined, true],
+  ])('reads a 429 that says "%s" with Retry-After %s', async (body, after, retryable) => {
+    const headers = after ? { 'retry-after': after } : undefined;
+    const error = await failure({
+      fetch: async () => new Response(body, { status: 429, ...(headers && { headers }) }),
+    });
+
+    expect(error).toMatchObject({ name: 'RateLimitError', retryable });
+  });
+
   it('keeps the status error when the error body never arrives', async () => {
     const error = await failure({
       timeoutMs: 30,

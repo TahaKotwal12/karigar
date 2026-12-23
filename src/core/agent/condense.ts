@@ -1,5 +1,6 @@
 /** Replaces older turns with a summary written by a (cheap) model. */
 import { AbortedError, KarigarError } from '../errors';
+import type { RetryOptions } from '../providers/retry';
 import type { LLMProvider } from '../providers/types';
 import type { Block, Message, Usage } from '../types';
 import { cutMiddle, cutText, dropSigned } from './shrink';
@@ -82,6 +83,7 @@ async function summarise(
   { provider, model }: Summarizer,
   messages: Message[],
   signal: AbortSignal,
+  onRetry?: RetryOptions['onRetry'],
 ): Promise<{ text: string; usage?: Usage }> {
   // Leave the summarizer room: its window may be smaller than the main model's.
   const room = provider.capabilities(model).contextWindow * 2;
@@ -96,6 +98,7 @@ async function summarise(
       maxOutput: 1500,
     },
     signal,
+    { onRetry },
   );
   for await (const event of stream) {
     // Read on without keeping, so the token count at the end still arrives.
@@ -127,12 +130,13 @@ export async function condense(
   messages: Message[],
   cut: number,
   signal: AbortSignal,
+  onRetry?: RetryOptions['onRetry'],
 ): Promise<Condensed> {
   const older = messages.slice(0, cut);
   let usage: Usage | undefined;
   let summary = '';
   try {
-    ({ text: summary, usage } = await summarise(summarizer, older, signal));
+    ({ text: summary, usage } = await summarise(summarizer, older, signal, onRetry));
   } catch (error) {
     if (error instanceof AbortedError || !(error instanceof KarigarError)) throw error;
   }

@@ -94,6 +94,12 @@ export function PipelineScreen({ bridge }: { bridge: Bridge<PipelineToHost> }) {
           {view.notice.fix && <div className="fix">What to do: {view.notice.fix}</div>}
         </div>
       )}
+      {/* A saved run may end in the middle of a pause: then nothing is waiting. */}
+      {view.active && view.pause && (
+        <div className="notice info" role="status">
+          {view.pause}
+        </div>
+      )}
       {showReport && run && (
         <ReportTab
           state={view.report?.runId === run.id ? view.report : undefined}

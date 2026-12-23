@@ -131,6 +131,8 @@ export interface PipelineView {
   checkpoints: { id: string; label: string }[];
   /** The last thing the extension said that needs reading (a refused click, a failure). */
   notice?: { level: 'info' | 'warning' | 'error'; text: string; fix?: string };
+  /** What a pause for the provider is about: gone as soon as anything else happens. */
+  pause?: string;
   /** Saved runs, newest first. Undefined until the list arrives. */
   runs?: RunSummary[];
   runsFailed: boolean;

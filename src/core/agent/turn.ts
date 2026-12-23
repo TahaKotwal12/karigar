@@ -8,8 +8,9 @@ import {
   ProviderError,
   RateLimitError,
   ReplyTooLongError,
+  waitInWords,
 } from '../errors';
-import { sleep } from '../providers/retry';
+import { sleep, type RetryOptions } from '../providers/retry';
 import type { ChatRequest, LLMProvider } from '../providers/types';
 import type { ToolCallStrategy } from '../toolcalls/types';
 import type {
@@ -35,6 +36,24 @@ const MAX_REPLY_CHARS = 4_000_000;
 const DELAY_MS = 1000;
 const LONGEST_DELAY_MS = 30_000;
 const CUT_OFF = 'The reply was cut off. Asking the model again.';
+
+/** A shorter pause needs no words. */
+const WORTH_SAYING_MS = 3000;
+
+type OnRetry = NonNullable<RetryOptions['onRetry']>;
+
+/** A long silence looks like a crash, so the person is told what is being waited for. */
+export function tellWait(emit: (event: AgentEvent) => void): OnRetry {
+  return ({ delayMs, error }) => {
+    if (delayMs < WORTH_SAYING_MS) return;
+    const time = waitInWords(delayMs);
+    const message =
+      error instanceof RateLimitError
+        ? `The provider's request limit was reached. Waiting ${time}, then carrying on by itself.`
+        : `The provider did not answer properly. Trying again in ${time}.`;
+    emit({ type: 'provider_waiting', message });
+  };
+}
 
 export interface Turn {
   provider: LLMProvider;
@@ -77,6 +96,9 @@ async function* watch(events: AsyncIterable<StreamEvent>, attempt: Attempt) {
 
 function events(turn: Turn, attempt: Attempt) {
   const { provider, context, strategy, tools, input, signal } = turn;
+  const onRetry = tellWait((event) => {
+    if (!signal.aborted) turn.emit(event);
+  });
   // An abandoned request may wake up late: it must change and send nothing.
   const stillWanted = () => {
     if (signal.aborted) throw new AbortedError();
@@ -92,10 +114,10 @@ function events(turn: Turn, attempt: Attempt) {
   };
   const send = (request: ChatRequest) => {
     stillWanted();
-    const stream = provider.stream(strategy.prepare(request, tools), signal);
+    const stream = provider.stream(strategy.prepare(request, tools), signal, { onRetry });
     return strategy.read(watch(stream, attempt), tools);
   };
-  return streamWithRecovery(context, input, send, onBuilt, signal);
+  return streamWithRecovery(context, input, send, onBuilt, signal, onRetry);
 }
 
 /** A provider that reports no usage still costs something. */
@@ -136,7 +158,8 @@ function delayFor(error: unknown, turn: Turn, attempt: Attempt): number | undefi
     error instanceof RateLimitError || error instanceof ProviderError
       ? error.retryAfterMs
       : undefined;
-  const delay = asked ?? turn.retryDelayMs ?? DELAY_MS;
+  // Never at once, even when the provider says "0 seconds".
+  const delay = Math.max(asked ?? 0, turn.retryDelayMs ?? DELAY_MS);
   return delay > LONGEST_DELAY_MS ? undefined : delay;
 }
 
@@ -166,6 +189,13 @@ export async function askModel(
       const { messageId } = reply;
       if (messageId) turn.emit({ type: 'message_discarded', messageId });
       turn.emit({ type: 'warning', message: CUT_OFF });
+      if (error instanceof KarigarError) {
+        tellWait((event) => turn.emit(event))({
+          attempt: tries + 1,
+          delayMs: delay,
+          error,
+        });
+      }
       // The history may have been summarised on the way: do not do that twice.
       const messages = attempt.built?.messages ?? turn.input.messages;
       turn.input = { ...turn.input, messages };

@@ -13,7 +13,7 @@ import {
   type Redact,
 } from '../errors';
 import type { Logger } from '../logger';
-import { parseRetryAfter } from './retry';
+import { isDailyLimit, parseRetryAfter } from './retry';
 import { parseSSE, type SSEEvent } from './sse';
 
 export interface SSERequest {
@@ -137,7 +137,10 @@ async function httpError(
   const mapped = mapError?.(status, body);
   if (mapped) return mapped;
   if (status === 401 || status === 403) return new AuthError();
-  if (status === 429) return new RateLimitError({ retryAfterMs });
+  if (status === 429) {
+    const soon = retryAfterMs !== undefined && retryAfterMs <= 120_000;
+    return new RateLimitError({ retryAfterMs, daily: !soon && isDailyLimit(body) });
+  }
   if ((status === 400 || status === 413) && TOO_LONG.test(body)) {
     return new ContextLengthError();
   }

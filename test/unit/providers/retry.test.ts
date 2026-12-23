@@ -104,6 +104,42 @@ describe('retry', () => {
     expect(delays).toEqual([9000]);
   });
 
+  it('waits longer each time when the provider keeps saying "0 seconds"', async () => {
+    const now = [new RateLimitError({ retryAfterMs: 0 })];
+    const { factory, calls } = attempts(now, now, now, now, now, [text]);
+
+    const result = await collect(factory, options);
+
+    expect(result).toEqual({ events: [text], error: undefined });
+    expect(calls.count).toBe(6);
+    expect(delays).toEqual([1000, 2000, 4000, 8000, 16_000]);
+  });
+
+  it('stops waiting for a rate limit after three minutes in all', async () => {
+    const minute = [new RateLimitError({ retryAfterMs: 59_000 })];
+    const { factory, calls } = attempts(minute, minute, minute, minute, [text]);
+
+    expect((await collect(factory, options)).error).toBeInstanceOf(RateLimitError);
+    expect(calls.count).toBe(4);
+  });
+
+  it('keeps to the number of tries it was given', async () => {
+    const now = [new RateLimitError({ retryAfterMs: 0 })];
+    const { factory, calls } = attempts(now, [text]);
+
+    await collect(factory, { ...options, maxTries: 1 });
+
+    expect(calls.count).toBe(1);
+  });
+
+  it("does not try again when the day's limit is used up", async () => {
+    const limit = new RateLimitError({ retryAfterMs: 5000, daily: true });
+    const { factory, calls } = attempts([limit], [text]);
+
+    expect((await collect(factory, options)).error).toBe(limit);
+    expect(calls.count).toBe(1);
+  });
+
   it('gives up when Retry-After is very long', async () => {
     const limit = new RateLimitError({ retryAfterMs: 3_600_000 });
     const { factory, calls } = attempts([limit], [text]);

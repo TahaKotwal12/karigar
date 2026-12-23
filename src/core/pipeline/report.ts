@@ -41,6 +41,8 @@ type Facts = {
   noTests: boolean;
   /** The run ended by itself. A stopped or restored run is not counted as proven. */
   completed: boolean;
+  /** What stopped the last helper, such as a used-up limit. */
+  trouble?: string | undefined;
   total: number;
   passed: number;
   skipped: number;
@@ -48,12 +50,17 @@ type Facts = {
   tamper: boolean;
 };
 
+const NO_TESTS = 'No automated tests were run, so nothing here is proven to work.';
+
 /** The four verdicts. The first that fits wins, in this order. */
 export function verdictOf(f: Facts): { verdict: Verdict; reason: string } {
+  const trouble = !f.completed && f.trouble;
+  const early =
+    trouble && `The run ended early, because a helper could not go on: ${trouble}`;
   if (f.noTests)
     return {
       verdict: 'UNVERIFIED',
-      reason: 'No automated tests were run, so nothing here is proven to work.',
+      reason: [early, NO_TESTS].filter(Boolean).join(' '),
     };
   if (f.tamper)
     return {
@@ -64,7 +71,7 @@ export function verdictOf(f: Facts): { verdict: Verdict; reason: string } {
   if (!f.completed)
     return {
       verdict: 'FAILED',
-      reason: `The run did not finish normally (it was stopped or its changes were put back), so nothing is counted as proven. ${f.passed} of ${f.total} tasks had passed.`,
+      reason: `${early || 'The run did not finish normally (it was stopped or its changes were put back).'} Nothing is counted as proven. ${f.passed} of ${f.total} tasks had passed.`,
     };
   if (f.finalPassed === true && f.total > 0 && f.passed === f.total)
     return {
@@ -175,6 +182,7 @@ export function buildReport(input: ReportInput): {
   const { verdict, reason } = verdictOf({
     noTests: !testCommand || run.unverified === true,
     completed: run.status === 'completed',
+    trouble: d.trouble,
     total: tasks.length,
     passed,
     skipped,

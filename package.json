@@ -2,7 +2,7 @@
   "name": "karigar",
   "displayName": "Karigar",
   "description": "AI coding agent that works with any LLM provider and proves its work.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "TahaKotwal",
   "author": {
     "name": "Taha Kotwal",

@@ -80,6 +80,27 @@ describe('ChatController', () => {
     expect(texts()).toEqual(['careful', 'broke', 'All done.', 'Which one?']);
   });
 
+  it('shows a pause for the provider only while it lasts', async () => {
+    const pause = (message: string): AgentEvent => ({
+      type: 'provider_waiting',
+      message,
+    });
+    let emit: (event: AgentEvent) => void = () => {};
+    const { controller, texts } = setup((send) => {
+      emit = send;
+      return { run: () => new Promise<void>(() => {}) };
+    });
+    controller.receive({ type: 'send', text: 'go' });
+    await settle();
+
+    emit(pause('Waiting 20 seconds'));
+    emit(pause('Waiting 40 seconds'));
+    expect(texts()).toEqual(['Waiting 40 seconds']);
+
+    emit({ type: 'warning', message: 'careful' });
+    expect(texts()).toEqual(['careful']);
+  });
+
   it('stops the run, and refuses a second one meanwhile', async () => {
     let runs = 0;
     let stopped = false;

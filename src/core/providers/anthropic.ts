@@ -17,7 +17,7 @@ import { parseModelPage } from './anthropicModels';
 import { buildMessagesBody, type AnthropicRequestOptions } from './anthropicRequest';
 import { MessageAssembler } from './anthropicResponse';
 import { redactor, requestJson, streamSSE } from './http';
-import { retryStream } from './retry';
+import { retryStream, type TryOptions } from './retry';
 import type { ChatRequest, LLMProvider, ModelInfo, ProviderConfig } from './types';
 
 const API_VERSION = '2026-10-21';
@@ -84,11 +84,11 @@ export function createAnthropicProvider(config: AnthropicConfig): LLMProvider {
   const stream = (
     request: ChatRequest,
     signal: AbortSignal,
-    maxTries?: number,
+    how?: TryOptions,
   ): AsyncIterable<StreamEvent> =>
     retryStream(() => attempt(request, signal), {
       ...config.retry,
-      ...(maxTries && { maxTries }),
+      ...how,
       signal,
     });
 

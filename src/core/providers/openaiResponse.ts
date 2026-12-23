@@ -10,6 +10,7 @@ import {
 } from '../errors';
 import { newId } from '../ids';
 import type { StopReason, StreamEvent, ToolCall, Usage } from '../types';
+import { isDailyLimit } from './retry';
 import type { SSEEvent } from './sse';
 
 const text = z.string().nullish();
@@ -103,7 +104,7 @@ function streamFailure(error: NonNullable<Chunk['error']>, redact: Redact): Kari
   const status = named ?? Number(error.code);
   if (/context[ _-]?(length|window)/i.test(details)) return new ContextLengthError();
   if (status === 401 || status === 403) return new AuthError();
-  if (status === 429) return new RateLimitError();
+  if (status === 429) return new RateLimitError({ daily: isDailyLimit(details) });
   if (status >= 400 && status < 600) {
     return new ProviderError(status, redact(details).slice(0, 2000), redact);
   }

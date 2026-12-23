@@ -70,11 +70,19 @@ export const PRESETS: readonly ProviderPreset[] = [
     adapter: 'gemini',
     authStyle: 'x-goog-api-key',
     baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
-    defaultModels: ['gemini-3.8-flash', 'gemini-4-hydrogen'],
+    // The free tier allowed the lite models many more requests than the others when tried
+    // on 2026-12-24 (docs/PROVIDER_STATUS.md), and one Pipeline run needs about 60.
+    defaultModels: [
+      'gemini-3.5-flash-lite',
+      'gemini-3.1-flash-lite',
+      'gemini-3.8-flash',
+      'gemini-4-hydrogen',
+    ],
     docsUrl: 'https://ai.google.dev/gemini-api/docs',
     keyUrl: 'https://aistudio.google.com/apikey',
     notes: 'Uses the native Gemini API.',
-    freeTier: 'Google offers a free tier; check its current limits.',
+    freeTier:
+      'Free tier: the flash-lite models allow the most. Bigger ones may stop after 20 requests a day.',
   }),
   preset({
     id: 'openrouter',

@@ -141,6 +141,8 @@ export class ChatController {
   private chat = 0;
   /** True while a saved chat is being shown again. */
   private replaying = false;
+  /** The line on screen about a pause for the provider. */
+  private pauseId?: string;
   private usage: Status['usage'];
   private context: Status['context'];
   private waiting = false;
@@ -496,6 +498,14 @@ export class ChatController {
     this.update({ type: 'item', item });
   }
 
+  /** Anything new means that the wait for the provider is over. */
+  private endPause(): void {
+    if (!this.pauseId) return;
+    const id = this.pauseId;
+    this.pauseId = undefined;
+    this.update({ type: 'remove', id });
+  }
+
   /** Starts the agent, after any earlier run has finished touching things. */
   private async run(
     text: string,
@@ -778,6 +788,7 @@ export class ChatController {
     // Anything but more words means the words so far belong on screen first.
     if (event.type !== 'text_delta' && event.type !== 'reasoning_delta') this.flush();
     if (!this.replaying) this.options.note?.(event);
+    this.endPause();
     switch (event.type) {
       case 'message_start':
         this.roles.set(event.messageId, event.role);
@@ -828,6 +839,20 @@ export class ChatController {
         this.waiting = true;
         this.say(newId(), 'assistant', event.question);
         return this.showStatus();
+      case 'provider_waiting':
+        // Old pauses mean nothing in a chat that is opened again.
+        if (!this.replaying) {
+          this.pauseId = newId();
+          const { message: text } = event;
+          const item = {
+            kind: 'notice' as const,
+            id: this.pauseId,
+            level: 'warning' as const,
+            text,
+          };
+          this.update({ type: 'item', item });
+        }
+        return;
       case 'warning':
         return this.notice('warning', this.hide(event.message));
       case 'error': {

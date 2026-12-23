@@ -16,7 +16,7 @@ DIFF OF THIS TASK
 
 CHECK
 1. Does the change satisfy every "done when" item, and is each one actually proven by a test that could fail?
-2. Bugs, missed edge cases, wrong types, crashes, resource leaks, security problems (injection, path handling, secrets).
+2. Bugs, missed edge cases, wrong types, crashes, resource leaks, security problems (injection, path handling, secrets, passwords stored as plain text or with a fast hash such as SHA-256).
 3. Fake or weak tests: skipped, loosened, hard-coded answers, swallowed errors. Any warning about test tampering is HIGH severity.
 4. Scope creep: changes not needed for this task. New dependencies without need.
 5. Readability and consistency with the project's style.

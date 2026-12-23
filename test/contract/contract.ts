@@ -155,7 +155,9 @@ export function describeProviderContract(options: ContractOptions): void {
 
       expect(error).toBeInstanceOf(RateLimitError);
       expect((error as RateLimitError).retryAfterMs).toBe(2000);
-      expect(delays).toEqual([2000, 2000, 2000]);
+      expect(delays[0]).toBe(2000);
+      expect(delays).toHaveLength(7);
+      expect(delays.every((ms) => ms >= 2000)).toBe(true);
     });
 
     it('5c: retries a 5xx with growing waits', async () => {

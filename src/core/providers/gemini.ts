@@ -18,7 +18,7 @@ import { parseModelPage } from './geminiModels';
 import { buildGenerateBody, type GeminiRequestOptions } from './geminiRequest';
 import { CandidateAssembler, geminiHttpError } from './geminiResponse';
 import { redactor, requestJson, streamSSE } from './http';
-import { retryStream } from './retry';
+import { retryStream, type TryOptions } from './retry';
 import type { ChatRequest, LLMProvider, ModelInfo, ProviderConfig } from './types';
 
 /** A server that always says "there is more" must not loop forever. */
@@ -68,11 +68,11 @@ export function createGeminiProvider(config: GeminiConfig): LLMProvider {
   const stream = (
     request: ChatRequest,
     signal: AbortSignal,
-    maxTries?: number,
+    how?: TryOptions,
   ): AsyncIterable<StreamEvent> =>
     retryStream(() => attempt(request, signal), {
       ...config.retry,
-      ...(maxTries && { maxTries }),
+      ...how,
       signal,
     });
 

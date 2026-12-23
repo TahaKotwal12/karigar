@@ -25,6 +25,8 @@ export interface EventDigest {
   final?: TestRun;
   /** The first test run of the run (expected to fail before any code exists). */
   first?: TestRun;
+  /** Why the last helper could not work, when that is how the events end. */
+  trouble?: string;
   usage: RoleUsage[];
   estimated: boolean;
   timeline: string[];
@@ -89,6 +91,8 @@ export function digest(
       case 'role_started': {
         role = e.role;
         lastSpent = 0;
+        // Another helper started, so the earlier trouble was got over.
+        if (e.role !== 'summarizer') out.trouble = undefined;
         if (e.taskId) taskId = e.taskId;
         const on = e.taskId ? ` on "${titles.get(e.taskId) ?? e.taskId}"` : '';
         return say(`${e.role} started${on}.`);
@@ -163,9 +167,16 @@ export function digest(
       case 'checkpoint_created':
         return say(`Checkpoint "${e.label}" saved (${e.checkpointId}).`);
       case 'gate_waiting':
+        // Every task was dealt with, so an earlier trouble did not end the run.
+        if (e.kind === 'accept_result') out.trouble = undefined;
         return say(`Waiting for the person: ${e.kind}.`);
       case 'warning':
         return say(`Warning: ${e.message}`);
+      case 'error':
+        // The summarizer works after the run: its trouble did not end it.
+        if (role === 'summarizer') return;
+        out.trouble = e.userMessage;
+        return say(`${role ?? 'Karigar'} could not go on: ${e.userMessage}`);
       case 'run_finished':
         return say(`The run ended: ${e.status}.`);
       default:

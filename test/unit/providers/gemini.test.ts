@@ -286,6 +286,26 @@ describe('gemini errors', () => {
     expect((error as RateLimitError).retryAfterMs).toBe(7000);
   });
 
+  it('knows a used-up day from a busy minute', async () => {
+    const quota = (id: string, retryDelay: string) =>
+      failure(429, 'quota', [{ violations: [{ quotaId: id }] }, { retryDelay }]);
+    const day = quota('GenerateRequestsPerDayPerProjectPerModel-FreeTier', '41053s');
+    const minute = quota('GenerateRequestsPerMinutePerProjectPerModel-FreeTier', '7s');
+
+    expect((await run([json(429, day)])).error).toMatchObject({
+      retryable: false,
+      userMessage: expect.stringContaining("Today's limit"),
+    });
+    expect((await run([json(429, minute)])).error).toMatchObject({ retryable: true });
+  });
+
+  it('knows a used-up day inside the stream too', async () => {
+    const body = { error: { code: 429, message: 'requests per day exceeded' } };
+    const { error } = await run([{ chunks: [`data: ${JSON.stringify(body)}\n\n`] }]);
+
+    expect(error).toMatchObject({ name: 'RateLimitError', retryable: false });
+  });
+
   it.each([
     [401, AuthError],
     [429, RateLimitError],

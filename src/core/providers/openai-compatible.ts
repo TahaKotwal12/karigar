@@ -15,7 +15,7 @@ import { redactor, requestJson, streamSSE } from './http';
 import { parseModelList } from './openaiModels';
 import { buildChatBody, type RequestOptions } from './openaiRequest';
 import { ReplyAssembler } from './openaiResponse';
-import { retryStream } from './retry';
+import { retryStream, type TryOptions } from './retry';
 import type { ChatRequest, LLMProvider, ModelInfo, ProviderConfig } from './types';
 
 export interface OpenAIOptions extends RequestOptions {
@@ -69,11 +69,11 @@ export function createOpenAICompatibleProvider(config: OpenAIConfig): LLMProvide
   const stream = (
     request: ChatRequest,
     signal: AbortSignal,
-    maxTries?: number,
+    how?: TryOptions,
   ): AsyncIterable<StreamEvent> =>
     retryStream(() => attempt(request, signal), {
       ...config.retry,
-      ...(maxTries && { maxTries }),
+      ...how,
       signal,
     });
 

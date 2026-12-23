@@ -6,7 +6,7 @@ import { attachedText, type AttachedFile } from '../documents/attach';
 import type { ImageBlock } from '../images';
 import { resumed, trimPictures, withoutRefused } from './pictures';
 import { DEFAULT_BUDGET, insecureUrl, type ModelProfile } from '../config';
-import { AbortedError, KarigarError } from '../errors';
+import { AbortedError, KarigarError, RateLimitError } from '../errors';
 import { newId } from '../ids';
 import type { LLMProvider } from '../providers/types';
 import { selectStrategy } from '../toolcalls/select';
@@ -92,6 +92,7 @@ const EMPTY =
   'The model sent an empty reply. Send your message again, or pick another model.';
 const CUT_OFF =
   'The reply was cut off at the length limit of the model. Send "go on" for the rest.';
+const OTHER_MODEL = 'Pick another model in Settings, or come back later.';
 const NOT_TAKEN =
   'The model described a step but did not take it. Send "go on", or pick another model.';
 const NOT_SAVED = 'No files were changed. To save this code, send "save it to a file".';
@@ -196,7 +197,13 @@ export class AgentSession {
     if (without) this.history.replace(without.messages);
     const userMessage = without?.userMessage ?? error.userMessage;
     const retryable = without ? false : error.retryable;
-    this.emit({ type: 'error', userMessage, retryable });
+    const used = error instanceof RateLimitError && !error.retryable;
+    this.emit({
+      type: 'error',
+      userMessage,
+      retryable,
+      ...(used && { fix: OTHER_MODEL }),
+    });
     this.finished('failed');
     return { status: 'failed', userMessage };
   }

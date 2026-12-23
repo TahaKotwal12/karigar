@@ -184,6 +184,8 @@ export type AgentEvent =
   | { type: 'retry'; taskId: string; attempt: number; reason: string }
   | { type: 'gate_waiting'; gateId: string; kind: GateKind; message: string }
   | { type: 'warning'; message: string }
+  /** Nothing is wrong yet: a pause before asking the provider again. */
+  | { type: 'provider_waiting'; message: string }
   | { type: 'run_finished'; status: 'completed' | 'stopped' | 'failed' | 'interrupted' }
   /** A half reply that is being asked for again: take it off the screen. */
   | { type: 'message_discarded'; messageId: string }

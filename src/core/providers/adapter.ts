@@ -1,5 +1,6 @@
 /** What every provider adapter needs: safe URLs, secret lists, connection tests. */
 import { KarigarError, ConfigError, NetworkError } from '../errors';
+import type { TryOptions } from './retry';
 import type { StreamEvent } from '../types';
 import type { ChatRequest, ConnectionResult, ProviderConfig } from './types';
 
@@ -36,7 +37,7 @@ export function secretsOf(config: ProviderConfig, url: URL): string[] {
 type Send = (
   request: ChatRequest,
   signal: AbortSignal,
-  maxTries: number,
+  how: TryOptions,
 ) => AsyncIterable<StreamEvent>;
 
 /** A real chat proves the key (some model lists are public); else list models. */
@@ -56,7 +57,7 @@ export async function checkConnection(
       maxOutput: 16,
       messages: [{ role: 'user', content: [{ type: 'text', text: 'Say OK.' }] }],
     };
-    for await (const event of send(request, signal, 1)) void event;
+    for await (const event of send(request, signal, { maxTries: 1 })) void event;
     return { ok: true };
   } catch (cause) {
     const error = cause instanceof KarigarError ? cause : new NetworkError({ cause });

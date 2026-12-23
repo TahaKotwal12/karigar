@@ -36,6 +36,55 @@ const runOf = (tasks: Task[], over: Partial<Run> = {}): Run => ({
 const FAIL = { command: 'npm test', passed: false, exitCode: 1, outputTail: '1 failed' };
 const PASS = { command: 'npm test', passed: true, exitCode: 0, outputTail: '1 passed' };
 
+describe('a run that a used-up limit ended', () => {
+  const LIMIT = "Today's limit for this model is used up. Try again tomorrow.";
+  const start = (role: string): AgentEvent => ({
+    type: 'role_started',
+    role,
+    taskId: 'a',
+  });
+  const trouble: AgentEvent = { type: 'error', userMessage: LIMIT, retryable: false };
+  const stopped = (events: AgentEvent[], over: Partial<Run> = {}) =>
+    buildReport({
+      run: runOf([task('a', 'failed')], { status: 'stopped', ...over }),
+      events,
+    }).report;
+
+  it('says so as the reason for the verdict', () => {
+    const report = stopped([start('developer'), trouble]);
+
+    expect(report.verdict).toBe('FAILED');
+    expect(report.verdictReason).toContain(LIMIT);
+    expect(report.verdictReason).toContain('Nothing is counted as proven');
+    expect(report.timeline).toContain(`developer could not go on: ${LIMIT}`);
+  });
+
+  it('does not blame it once every task was dealt with', () => {
+    const report = stopped([
+      start('developer'),
+      trouble,
+      { type: 'gate_waiting', gateId: 'g', kind: 'accept_result', message: '' },
+    ]);
+
+    expect(report.verdictReason).not.toContain(LIMIT);
+  });
+
+  it('says so when no test had run yet', () => {
+    const report = stopped([start('planner'), trouble], { unverified: true });
+
+    expect(report.verdict).toBe('UNVERIFIED');
+    expect(report.verdictReason).toContain(LIMIT);
+  });
+
+  it('does not blame trouble that was got over, or that came after the run', () => {
+    const over = stopped([start('developer'), trouble, start('developer')]);
+    const later = stopped([start('developer'), start('summarizer'), trouble]);
+
+    expect(over.verdictReason).not.toContain(LIMIT);
+    expect(later.verdictReason).not.toContain(LIMIT);
+  });
+});
+
 /** One task's events: baseline fails, developer, test run, reviewer, optionally a retry. */
 function taskEvents(
   id: string,

@@ -31,21 +31,52 @@ export class AuthError extends KarigarError {
   }
 }
 
+/** A wait as people say it: "40 seconds", "about 10 minutes", "about 11 hours". */
+export function waitInWords(ms: number): string {
+  const seconds = Math.max(1, Math.ceil(ms / 1000));
+  if (seconds === 1) return '1 second';
+  if (seconds < 120) return `${seconds} seconds`;
+  const minutes = Math.round(seconds / 60);
+  return minutes < 120
+    ? `about ${minutes} minutes`
+    : `about ${Math.round(minutes / 60)} hours`;
+}
+
+/** Shorter than this is not believed for a daily limit: some providers send a few seconds. */
+const SHORT_WAIT_MS = 120_000;
+
 export class RateLimitError extends KarigarError {
   readonly name = 'RateLimitError';
   readonly retryAfterMs?: number;
 
-  constructor(options: ErrorOptions & { retryAfterMs?: number } = {}) {
-    const { retryAfterMs } = options;
+  /** `daily`: the allowance of the whole day is gone, so trying again soon is pointless. */
+  constructor(options: ErrorOptions & { retryAfterMs?: number; daily?: boolean } = {}) {
+    const { retryAfterMs, daily = false } = options;
     const wait =
       retryAfterMs !== undefined && Number.isFinite(retryAfterMs) && retryAfterMs >= 0
         ? retryAfterMs
         : undefined;
-    const hint =
-      wait === undefined
-        ? 'Wait a moment and try again.'
-        : `Try again in ${Math.ceil(wait / 1000)} seconds.`;
-    super(`The provider says you are sending too many requests. ${hint}`, true, options);
+    if (daily) {
+      const when =
+        wait !== undefined && wait >= SHORT_WAIT_MS
+          ? `in ${waitInWords(wait)}`
+          : 'tomorrow';
+      super(
+        `Today's limit for this model is used up. Try again ${when}, or pick another model now.`,
+        false,
+        options,
+      );
+    } else {
+      const hint =
+        wait === undefined
+          ? 'Wait a moment and try again.'
+          : `Try again in ${waitInWords(wait)}.`;
+      super(
+        `The provider says you are sending too many requests. ${hint}`,
+        true,
+        options,
+      );
+    }
     this.retryAfterMs = wait;
   }
 }

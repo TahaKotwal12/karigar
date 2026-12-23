@@ -1,6 +1,17 @@
 # Changelog
 
-## 0.1.0 (release candidate, not published yet)
+## 0.1.1 (not published yet)
+
+Fixes found by running Karigar with a real free Gemini key.
+
+- The suggested Gemini model is now a `flash-lite` one. The old suggestion allowed only 20 free requests a day.
+- When a request limit makes Karigar wait, it says so and for how long, in the chat and in the Pipeline view.
+- It no longer gives up at once when a provider says "try again in 0 seconds".
+- When the limit of the whole day is used up, it says that in plain words and does not keep trying.
+- The proof report names what stopped a run, such as a used-up limit.
+- The AI is told to store passwords with a slow password hash, and the Reviewer to look for weak ones.
+
+## 0.1.0
 
 The first version. **It has not been tried by hand with a real AI service yet**: see [docs/PROVIDER_STATUS.md](docs/PROVIDER_STATUS.md).
 

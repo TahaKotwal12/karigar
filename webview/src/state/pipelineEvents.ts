@@ -77,6 +77,7 @@ const known = z.discriminatedUnion('type', [
   }),
   z.looseObject({ type: z.literal('checkpoint_created'), checkpointId: id, label: id }),
   z.looseObject({ type: z.literal('warning'), message: text }),
+  z.looseObject({ type: z.literal('provider_waiting'), message: text }),
   z.looseObject({
     type: z.literal('run_finished'),
     status: z.enum(['completed', 'stopped', 'failed', 'interrupted']),
@@ -173,7 +174,8 @@ export function applyEvent(
   event: KnownEvent,
   now: number,
 ): PipelineView {
-  const view = waitingCards(before, event);
+  // Anything new means that the pause is over.
+  const view = waitingCards({ ...before, pause: undefined }, event);
   switch (event.type) {
     case 'run_started':
       return { ...view, lastSpent: 0 };
@@ -263,6 +265,8 @@ export function applyEvent(
         current: undefined,
       };
     }
+    case 'provider_waiting':
+      return { ...view, pause: event.message };
     case 'warning':
       return view.warnings.some((w) => w.message === event.message)
         ? view

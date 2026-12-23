@@ -1,7 +1,7 @@
 import type { KarigarError } from '../errors';
 import type { Logger } from '../logger';
 import type { Message, ModelCaps, StreamEvent } from '../types';
-import type { RetryOptions } from './retry';
+import type { TryOptions, RetryOptions } from './retry';
 
 /** A tool as sent to a model: the input schema is plain JSON Schema. */
 export interface ToolDefinition {
@@ -49,7 +49,12 @@ export interface LLMProvider {
    * Every failure is thrown as a KarigarError
    * (AbortedError when `signal` aborts).
    */
-  stream(request: ChatRequest, signal: AbortSignal): AsyncIterable<StreamEvent>;
+  stream(
+    request: ChatRequest,
+    signal: AbortSignal,
+    /** `onRetry` hears about each wait before a new try. */
+    how?: TryOptions,
+  ): AsyncIterable<StreamEvent>;
   listModels?(signal?: AbortSignal): Promise<ModelInfo[]>;
   testConnection(signal?: AbortSignal): Promise<ConnectionResult>;
 }

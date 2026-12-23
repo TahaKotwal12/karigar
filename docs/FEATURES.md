@@ -1,6 +1,6 @@
 # Karigar: everything it can do
 
-*Karigar* is the Hindi and Urdu word for a skilled craftsman. This page lists what is built today (version 0.1.0).
+*Karigar* is the Hindi and Urdu word for a skilled craftsman. This page lists what is built today (version 0.1.1).
 
 **How sure are we?** Every feature below is built and tested with **pretend AI answers and a real VS Code**. Almost none of it has been tried by hand with each real AI service yet. The honest list of weak spots is in [LIMITATIONS.md](LIMITATIONS.md).
 
@@ -39,7 +39,7 @@ Google Gemini, OpenRouter, Ollama (on your computer), LM Studio (on your compute
 - Free options: Gemini free tier, OpenRouter `:free` models, and local Ollama or LM Studio.
 - A different model for each role, or one for everything.
 - Keys are kept in VS Code's secret storage, never in settings or logs.
-- Test the connection, pick a model from the provider's list, retry on slow or busy answers.
+- Test the connection, pick a model from the provider's list, retry on slow or busy answers. When a free limit makes Karigar wait, it says for how long.
 - A **demo mode with no key** to try the whole thing.
 
 ## 4. Safety and undo
