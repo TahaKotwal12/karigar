@@ -350,7 +350,7 @@
   "dependencies": {
     "diff": "^9.0.0",
     "dompurify": "^3.5.1",
-    "ignore": "^7.0.17",
+    "ignore": "^7.0.18",
     "marked": "^18.4.1",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^4.10.38",
