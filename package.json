@@ -353,7 +353,7 @@
     "ignore": "^7.0.17",
     "marked": "^18.4.1",
     "pdf-lib": "^1.17.1",
-    "pdfjs-dist": "^4.10.38",
+    "pdfjs-dist": "^6.5.438",
     "picomatch": "^4.0.7",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
